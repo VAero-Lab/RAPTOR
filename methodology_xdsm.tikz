@@ -1,0 +1,114 @@
+
+%%% Preamble Requirements %%%
+% \usepackage{geometry}
+% \usepackage{amsfonts}
+% \usepackage{amsmath}
+% \usepackage{amssymb}
+% \usepackage{tikz}
+
+% Optional packages such as sfmath set through python interface
+% \usepackage{}
+
+% \usetikzlibrary{arrows,chains,positioning,scopes,shapes.geometric,shapes.misc,shadows}
+
+%%% End Preamble Requirements %%%
+
+\input{"/home/victor-alulema/.pyenv/versions/jupyterlab-env/lib/python3.12/site-packages/pyxdsm/diagram_styles"}
+\begin{tikzpicture}
+
+\matrix[MatrixSetup]{
+%Row 0
+\node [Optimization] (Opt) {$\begin{array}{c}\mathrm{Optimizer} \\ \mathrm{(Differential\ Evolution)}\end{array}$};&
+\node [DataInter] (Opt-Geom) {$\theta = [w_i, \delta y_i, h_i]$};&
+&
+&
+&
+&
+\\
+%Row 1
+&
+\node [Function] (Geom) {$\begin{array}{c}\mathrm{Trajectory\ Engine} \\ \mathrm{(Path\ Builder)}\end{array}$};&
+&
+\node [DataInter] (Geom-Aero) {$\mathrm{Path_{3D},\ } V_{\mathrm{TAS}}, \gamma$};&
+&
+&
+\node [DataInter] (Geom-Comp) {$\mathrm{Path_{3D}}$};\\
+%Row 2
+&
+&
+\node [MDA] (Atmos) {$\begin{array}{c}\mathrm{Atmosphere} \\ \mathrm{\&\ Wind\ Model}\end{array}$};&
+\node [DataInter] (Atmos-Aero) {$\rho,\ V_{\mathrm{wind}}$};&
+&
+&
+\\
+%Row 3
+&
+&
+&
+\node [MDA] (Aero) {$\begin{array}{c}\mathrm{Aerodynamics} \\ \mathrm{(Drag\ \&\ Lift)}\end{array}$};&
+\node [DataInter] (Aero-Prop) {$\mathrm{Drag\ (D),\ Thrust\ (T_{req})}$};&
+&
+\\
+%Row 4
+&
+&
+&
+&
+\node [MDA] (Prop) {$\begin{array}{c}\mathrm{Propulsion} \\ \mathrm{(Motor\ Map)}\end{array}$};&
+\node [DataInter] (Prop-Batt) {$\mathrm{Power\ (P_{elec})}$};&
+\\
+%Row 5
+\node [DataInter] (Batt-Opt) {$\mathrm{Objective:\ } E_{\mathrm{total}}$};&
+&
+&
+&
+&
+\node [MDA] (Batt) {$\begin{array}{c}\mathrm{Battery} \\ \mathrm{(SOC\ Model)}\end{array}$};&
+\\
+%Row 6
+\node [DataInter] (Comp-Opt) {$\mathrm{Penalties:\ } P_{\mathrm{terr}},\ P_{\mathrm{NFZ}}$};&
+&
+&
+&
+&
+&
+\node [Function] (Comp) {$\begin{array}{c}\mathrm{Compliance} \\ \mathrm{(Airspace\ \&\ Terrain)}\end{array}$};\\
+};
+
+% XDSM process chains
+{ [start chain=process]
+ \begin{pgfonlayer}{process} 
+\chainin (Opt);
+\chainin (Geom) [join=by ProcessHVA];
+\chainin (Atmos) [join=by ProcessHVA];
+\chainin (Aero) [join=by ProcessHVA];
+\chainin (Prop) [join=by ProcessHVA];
+\chainin (Batt) [join=by ProcessHVA];
+\chainin (Comp) [join=by ProcessHVA];
+\chainin (Opt) [join=by ProcessHVA];
+\end{pgfonlayer}
+}
+
+\begin{pgfonlayer}{data}
+\path
+% Horizontal edges
+(Opt) edge [DataLine] (Opt-Geom)
+(Geom) edge [DataLine] (Geom-Aero)
+(Geom) edge [DataLine] (Geom-Comp)
+(Atmos) edge [DataLine] (Atmos-Aero)
+(Aero) edge [DataLine] (Aero-Prop)
+(Prop) edge [DataLine] (Prop-Batt)
+(Batt) edge [DataLine] (Batt-Opt)
+(Comp) edge [DataLine] (Comp-Opt)
+% Vertical edges
+(Opt-Geom) edge [DataLine] (Geom)
+(Geom-Aero) edge [DataLine] (Aero)
+(Geom-Comp) edge [DataLine] (Comp)
+(Atmos-Aero) edge [DataLine] (Aero)
+(Aero-Prop) edge [DataLine] (Prop)
+(Prop-Batt) edge [DataLine] (Batt)
+(Batt-Opt) edge [DataLine] (Opt)
+(Comp-Opt) edge [DataLine] (Opt);
+\end{pgfonlayer}
+
+\end{tikzpicture}

@@ -33,20 +33,61 @@ from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
-# Palette shared with the rest of the package's figures.
-C_TERRAIN = "#8D6E63"
-C_TERRAIN_FILL = "#D7CCC8"
-C_BAND = "#90A4AE"
-C_PATH = "#1565C0"
-C_BUST = "#C62828"
-C_FLOOR = "#EF6C00"
-C_FREE = "#2E7D32"
-C_PERMIT = "#F9A825"
-C_PROHIBITED = "#C62828"
+# ── Paul Tol "Bright" palette (colorblind-safe) for path strategies ────
+# These four colors remain distinct under protanopia, deuteranopia, and
+# tritanopia.  Every plotting function that draws a path should resolve
+# its color through PATH_COLORS or label_to_path_color() below.
+C_STRAIGHT    = "#AA3377"   # purple  — Straight line
+C_TERRAIN_PATH = "#4477AA"  # blue    — Terrain-following
+C_ASTAR       = "#228833"   # green   — A*
+C_OPTIMIZED   = "#CCBB44"   # olive   — DGAC Optimized
 
-C_STRAIGHT = "#FF9800" # Orange for Straight line
-C_ASTAR = "#4CAF50"    # Green for A*
-C_TERRAIN_PATH = "#00BCD4" # Cyan for Terrain following
+PATH_COLORS = {
+    "straight":          C_STRAIGHT,
+    "straight line":     C_STRAIGHT,
+    "terrain-following": C_TERRAIN_PATH,
+    "terrain":           C_TERRAIN_PATH,
+    "a*":                C_ASTAR,
+    "grid":              C_ASTAR,
+    "optimized":         C_OPTIMIZED,
+    "dgac optimized":    C_OPTIMIZED,
+    "dgac":              C_OPTIMIZED,
+    "va17":              "#332288",  # Indigo (Cold)
+    "va23":              "#88CCEE",  # Cyan (Cold)
+    "va25":              "#117733",  # Dark Green (Cold)
+    "energy priority":   "#77AADD",  # Soft Blue
+    "time priority":     "#AA4499",  # Fuchsia/Dark Pink
+    "balanced priority": "#999933",  # Olive/Mustard
+    "max payload":       "#994455",  # Dark Rose
+    "equal payload":     "#004488",  # Deep Navy
+}
+# Ordered list for index-based fallback (same order as labels in _paper.py)
+_PATH_CYCLE = [C_STRAIGHT, C_TERRAIN_PATH, C_ASTAR, C_OPTIMIZED, "#332288", "#88CCEE", "#117733", "#77AADD", "#AA4499", "#999933", "#994455", "#004488"]
+
+
+def label_to_path_color(label: str, index: int = 0) -> str:
+    """Map a path label to its canonical color, falling back to cycle."""
+    ll = label.lower().strip()
+    for key, color in PATH_COLORS.items():
+        if key in ll:
+            return color
+    return _PATH_CYCLE[index % len(_PATH_CYCLE)]
+
+
+# ── Structural / terrain palette (unchanged roles, updated values) ─────
+C_TERRAIN      = "#8D6E63"   # brown — terrain surface in altitude profile
+C_TERRAIN_FILL = "#D7CCC8"   # light brown — terrain fill
+C_BAND         = "#90A4AE"   # blue-gray — legal corridor shading
+C_PATH         = C_OPTIMIZED # default single-path color (backwards compat)
+
+# Altitude band lines — neutral gray so they never read as a path
+C_BUST  = "#666666"          # ceiling line
+C_FLOOR = "#666666"          # floor line
+
+# ── Airspace zone colors ────
+C_FREE       = "#AADDAA"     # light sage (keep pastel to not conflict)
+C_PERMIT     = "#F9A825"     # orange
+C_PROHIBITED = "#C62828"     # red
 
 #: The simplified, flight-plannable path — distinct from every route
 #: colour so it never reads as one more method.
@@ -275,8 +316,6 @@ def plot_altitude_profile(paths, labels, dem, ax=None, title: str = None,
     if ax is None:
         _, ax = plt.subplots(figsize=(9.0, 3.4))
 
-    cmap = plt.get_cmap("tab10")
-    
     # Pre-process paths to compute mean altitude for depth-sorting
     path_data = []
     for i, (p, label) in enumerate(zip(paths, labels)):
@@ -289,7 +328,7 @@ def plot_altitude_profile(paths, labels, dem, ax=None, title: str = None,
             "terrain": terrain,
             "label": label,
             "mean_alt": mean_alt,
-            "color": cmap(i % 10)
+            "color": label_to_path_color(label, i)
         })
         
     # Sort paths from highest to lowest altitude so highest is drawn first (at the back)
@@ -318,7 +357,7 @@ def plot_altitude_profile(paths, labels, dem, ax=None, title: str = None,
         if show_terrain and good.any():
             # Filled region for terrain, no solid boundary line
             ax.fill_between(dist_km[good], terrain[good], pad_bottom,
-                            color=color, alpha=0.3, zorder=z_fill, lw=0)
+                            color=color, alpha=0.15, zorder=z_fill, lw=0)
             
             if show_band:
                 floor, ceiling = show_band
@@ -381,12 +420,11 @@ def plot_agl_overlay(paths, labels, dem, constraints, ax=None,
     ax.axhline(ceiling, color=C_BUST, lw=1.2, ls="--", zorder=3)
     ax.axhline(floor, color=C_FLOOR, lw=1.2, ls=":", zorder=3)
 
-    cmap = plt.get_cmap("tab10")
     for i, (p, label) in enumerate(zip(paths, labels)):
         dist_km, alts, terrain, _, _ = _sample_path(p, dem)
         agl = alts - terrain
         over = float(np.max(np.maximum(agl - ceiling, 0.0)))
-        ax.plot(dist_km, agl, lw=1.7, color=cmap(i % 10), zorder=5,
+        ax.plot(dist_km, agl, lw=1.7, color=label_to_path_color(label, i), zorder=5,
                 label=f"{label}" + (f"  (+{over:.0f} m over)" if over > 1 else ""))
 
     if simplified is not None:
@@ -561,9 +599,8 @@ def plot_plan_view(paths, labels, dem, ax=None, bbox=None, airspace=None,
                 ls=(0, (6, 4)), lw=1.4, color="0.25", zorder=5,
                 label="direct line")
 
-    cmap = plt.get_cmap("tab10")
     for i, (arr, label) in enumerate(zip(arrays, labels)):
-        colour = cmap(i % 10)
+        colour = label_to_path_color(label, i)
         ax.plot(arr[:, 1], arr[:, 0], lw=2.0, color=colour, zorder=6,
                 label=label, solid_capstyle="round")
         if show_waypoints:
@@ -804,8 +841,8 @@ def _draw_zones(ax, airspace, bbox, context=None, zorder: int = 2):
               PermissionClass.PERMIT: C_PERMIT,
               PermissionClass.PROHIBITED: C_PROHIBITED}
     alpha = {PermissionClass.FREE: 0.08,
-             PermissionClass.PERMIT: 0.20,
-             PermissionClass.PROHIBITED: 0.34}
+             PermissionClass.PERMIT: 0.35,
+             PermissionClass.PROHIBITED: 0.45}
 
     lat0, lat1, lon0, lon1 = bbox
     held = set(context.authorized_zone_ids) if context else set()
@@ -917,7 +954,7 @@ def hillshade(elev: np.ndarray, dlat_m: float, dlon_m: float,
 
 
 def terrain_backdrop(ax, dem, bbox=None, colour: bool = True,
-                     vert_exag: float = 1.0, alpha: float = 1.0,
+                     vert_exag: float = 1.6, alpha: float = 1.0,
                      zorder: int = 0):
     """
     Draw shaded terrain as the base layer of a plan view.
@@ -1257,8 +1294,8 @@ def plot_path_3d(paths, labels, dem, ax=None, margin_m: float = 2000.0,
                     linewidth=0, antialiased=False, shade=False, zorder=1, alpha=0.6)
 
     floor = float(np.nanmin(z))
-    for arr, label in zip(arrays, labels):
-        c = _label_to_color(label)
+    for i, (arr, label) in enumerate(zip(arrays, labels)):
+        c = label_to_path_color(label, i)
         ax.plot(arr[:, 1], arr[:, 0], arr[:, 2], lw=2.5, color=c,
                 label=label, zorder=6)
         if show_ground_track:
@@ -1496,7 +1533,7 @@ PHASE_COLOUR = {
 
 
 def plot_battery_comparison(energy_results_with_labels: list, ac, fig=None, suptitle: str = None,
-                              figsize=(13.0, 7.0), soc_reserve: float = 0.15, leg_transition_times: list = None):
+                              figsize=(13.0, 7.0), soc_reserve: float = 0.15, leg_transition_times: list = None, ax=None):
     """
     Compare battery consumption (Energy and SOC) across multiple path strategies.
     
@@ -1508,25 +1545,20 @@ def plot_battery_comparison(energy_results_with_labels: list, ac, fig=None, supt
     so no area is hidden. Colors match the altitude profiles.
     """
     plt = _mpl()
-    if fig is None:
-        fig = plt.figure(figsize=figsize)
-    
-    ax_soc = fig.add_subplot(111)
+    if ax is None:
+        if fig is None:
+            fig = plt.figure(figsize=figsize)
+        ax_soc = fig.add_subplot(111)
+    else:
+        ax_soc = ax
+        
     ax_energy = ax_soc.twinx()
     
     # Sort the results by total energy consumed (descending) to depth-sort the fills
     sorted_results = sorted(energy_results_with_labels, key=lambda x: x[1].total_energy_wh, reverse=True)
     
-    for label, er in sorted_results:
-        # Determine color based on label (matching altitude plots)
-        color = C_PATH  # Default
-        label_lower = label.lower()
-        if "straight" in label_lower:
-            color = C_STRAIGHT
-        elif "terrain" in label_lower:
-            color = C_TERRAIN
-        elif "a*" in label_lower or "grid" in label_lower:
-            color = C_ASTAR
+    for idx, (label, er) in enumerate(sorted_results):
+        color = label_to_path_color(label, idx)
             
         tl = list(er.battery_timeline)
         t = np.array([s.time for s in tl]) / 60.0
@@ -1535,7 +1567,7 @@ def plot_battery_comparison(energy_results_with_labels: list, ac, fig=None, supt
         
         # Plot Energy (filled region, right axis)
         # Depth sorting works because we process highest energy first (zorder defaults)
-        ax_energy.fill_between(t, 0, wh, color=color, alpha=0.3, lw=0, label=f"{label} (Energy)")
+        ax_energy.fill_between(t, 0, wh, color=color, alpha=0.18, lw=0, label=f"{label} (Energy)")
         
         # Plot SOC (solid line, left axis)
         ax_soc.plot(t, soc, lw=2.2, color=color, label=f"{label} (SOC)")
@@ -1573,11 +1605,15 @@ def plot_battery_comparison(energy_results_with_labels: list, ac, fig=None, supt
     ax_soc.legend(lines_soc + lines_energy, labels_soc + labels_energy, 
                   loc="center left", fontsize=9, framealpha=0.92, bbox_to_anchor=(1.08, 0.5))
     
-    if suptitle:
-        fig.suptitle(suptitle, fontsize=13, fontweight="bold")
-    
-    fig.tight_layout()
-    return fig
+    if ax is None:
+        if suptitle:
+            fig.suptitle(suptitle, fontsize=13, fontweight="bold")
+        fig.tight_layout()
+        return fig
+    else:
+        if suptitle:
+            ax_soc.set_title(suptitle, fontsize=13, fontweight="bold")
+        return ax_soc
 
 
 def plot_energy_breakdown(energy_result, ax=None, title: str = None):
@@ -1590,18 +1626,6 @@ def plot_energy_breakdown(energy_result, ax=None, title: str = None):
     of the battery, and that ratio is what makes every extra stop in a
     multi-stop mission expensive.
     """
-def _label_to_color(label):
-    """Map a path label to its canonical plan-profile color."""
-    ll = label.lower()
-    if "straight" in ll:
-        return C_STRAIGHT
-    elif "terrain" in ll:
-        return C_TERRAIN_PATH
-    elif "a*" in ll or "grid" in ll:
-        return C_ASTAR
-    else:
-        return "#E53935"  # Red for DGAC Optimized (matches plan-profile)
-
 
 def plot_energy_breakdown(energy_results_with_labels, ax=None, title: str = None):
     """
@@ -1653,7 +1677,7 @@ def plot_energy_breakdown(energy_results_with_labels, ax=None, title: str = None
     # ── Compute energy AND time shares for every path ──────────────────
     global_max = 0.0
     traces = []   # [(label, color, e_share_closed, t_share_closed)]
-    for label, er in energy_results_with_labels:
+    for idx, (label, er) in enumerate(energy_results_with_labels):
         by_e = {}
         by_t = {}
         for seg in er.segments:
@@ -1666,7 +1690,7 @@ def plot_energy_breakdown(energy_results_with_labels, ax=None, title: str = None
         e_closed = e_share + e_share[:1]
         t_closed = t_share + t_share[:1]
         global_max = max(global_max, max(e_share), max(t_share))
-        traces.append((label, _label_to_color(label), e_closed, t_closed))
+        traces.append((label, label_to_path_color(label, idx), e_closed, t_closed))
 
     # ── Logarithmic radial scale ─────────────────────────────────────
     ax.set_yscale('symlog', linthresh=1.0)
