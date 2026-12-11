@@ -1,0 +1,10 @@
+{
+ "order_type": "medication",
+ "urgency": "urgent",
+ "destination_latlon": {
+  "lat": -0.2502,
+  "lon": -78.5203
+ },
+ "payload_kg": 1.0,
+ "client_ref": "demo-latlon"
+}

@@ -222,50 +222,82 @@ def _simplify(distances: np.ndarray, altitudes: np.ndarray,
         rdp(i0, k, tol, keep)
         rdp(k, i1, tol, keep)
 
+    def repair(idx: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """Clearance repair: lift chords until none dips below the reference.
+
+        Walk each chord, find the worst place the reference pokes through
+        it, and lift that chord's two endpoints by the deficit. Lifting an
+        endpoint changes its neighbour too, so iterate; in practice this
+        settles in two or three passes because every pass is monotonically
+        upward and bounded by the profile's own maximum.
+        """
+        bp_d = distances[idx].astype(float)
+        bp_a = altitudes[idx].astype(float).copy()
+        for _ in range(8):
+            worst = 0.0
+            for k in range(len(bp_d) - 1):
+                lo = int(np.searchsorted(distances, bp_d[k], side="left"))
+                hi = int(np.searchsorted(distances, bp_d[k + 1], side="right"))
+                if hi - lo < 3:
+                    continue
+                span = bp_d[k + 1] - bp_d[k]
+                if span <= 0:
+                    continue
+                t = (distances[lo:hi] - bp_d[k]) / span
+                chord = bp_a[k] + t * (bp_a[k + 1] - bp_a[k])
+                deficit = float(np.max(altitudes[lo:hi] - chord))
+                if deficit > max_dip_m:
+                    lift = deficit - max_dip_m
+                    bp_a[k] += lift
+                    bp_a[k + 1] += lift
+                    worst = max(worst, lift)
+            if worst < 0.05:
+                break
+        return bp_d, bp_a
+
+    # Ceiling excess the reference itself carries: relief that no
+    # simplification can remove. Anything above it is excess the
+    # simplification created.
+    if ceiling is not None:
+        forced = float(np.max(altitudes - ceiling))
+
+        def unforced_excess(bp_d, bp_a) -> float:
+            flown = np.interp(distances, bp_d, bp_a)
+            return float(np.max(flown - ceiling)) - max(forced, 0.0)
+    else:
+        def unforced_excess(bp_d, bp_a) -> float:
+            return 0.0
+
     # Relaxing the tolerance to meet the point budget is bounded by
     # ``tol_cap``. Past that the chord can no longer sit inside the
     # corridor at all, so further relaxation buys segment count at the
     # price of a profile that is nowhere near the terrain; better to
     # spend the extra breakpoints and let the caller see the count.
+    #
+    # It is also bounded by the ceiling. The repair above lifts a chord
+    # by up to the tolerance, so a tolerance close to the headroom lifts
+    # the flown profile over a ceiling the terrain never forced: on a
+    # 15 km urban leg with a 4-breakpoint budget that was 20 m of
+    # exceedance, reported as a height waiver the route did not need.
+    # A relaxation that creates excess is rejected and the previous,
+    # finer profile kept; the breakpoint budget is soft, the ceiling is
+    # not.
     tol_cap = max(tol_m, float(tol_cap_m)) if tol_cap_m else float("inf")
     tol = tol_m
+    best = None
     for _ in range(12):
         keep: List[int] = [0, n - 1]
         rdp(0, n - 1, tol, keep)
         idx = np.array(sorted(set(keep)))
+        cand = repair(idx)
+        if best is not None and unforced_excess(*cand) > 0.5:
+            break
+        best = cand
         if len(idx) <= max_points or tol >= tol_cap:
             break
         tol = min(tol * 1.6, tol_cap)
 
-    bp_d = distances[idx].astype(float)
-    bp_a = altitudes[idx].astype(float).copy()
-
-    # ── Clearance repair ──────────────────────────────────────────────
-    # Walk each chord, find the worst place the reference pokes through
-    # it, and lift that chord's two endpoints by the deficit. Lifting an
-    # endpoint changes its neighbour too, so iterate; in practice this
-    # settles in two or three passes because every pass is monotonically
-    # upward and bounded by the profile's own maximum.
-    for _ in range(8):
-        worst = 0.0
-        for k in range(len(bp_d) - 1):
-            lo = int(np.searchsorted(distances, bp_d[k], side="left"))
-            hi = int(np.searchsorted(distances, bp_d[k + 1], side="right"))
-            if hi - lo < 3:
-                continue
-            span = bp_d[k + 1] - bp_d[k]
-            if span <= 0:
-                continue
-            t = (distances[lo:hi] - bp_d[k]) / span
-            chord = bp_a[k] + t * (bp_a[k + 1] - bp_a[k])
-            deficit = float(np.max(altitudes[lo:hi] - chord))
-            if deficit > max_dip_m:
-                lift = deficit - max_dip_m
-                bp_a[k] += lift
-                bp_a[k + 1] += lift
-                worst = max(worst, lift)
-        if worst < 0.05:
-            break
+    bp_d, bp_a = best
 
     # ── Greedy point reduction ────────────────────────────────────────
     if floor is not None and ceiling is not None and tan_climb is not None and tan_desc is not None:

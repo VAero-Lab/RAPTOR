@@ -9,6 +9,8 @@ dist/
 # Generated figures. Regenerate with:
 #   python -m scripts.make_figures --out figures/current
 figures/
+# ...except the showcase's copies, which its pages load (scripts/build_showcase.py).
+!showcase/figures/
 
 # Cached aerodynamic polars. Regenerate with ac.build_polar(); each takes
 # a few minutes of AeroSandbox solves and is keyed by wing geometry, so a
@@ -22,6 +24,7 @@ data/elevation_cache.npz
 # Editor
 .vscode/
 .idea/
+.venv/
 
 # Rasters unpacked from the archives in data/TIF_files. Regenerated on
 # demand by scripts/build_dem.py; the .tar.gz is the committed source.
@@ -40,3 +43,14 @@ data/ocv/*.mat
 examples/PAPER/
 
 run_all_cases.sh
+# Backups
+*.bak
+
+# Generated network runs and caches (round 5). Reproducible:
+#   python -m scripts.build_leg_table ; python -m scripts.run_network_scenarios ;
+#   python -m scripts.run_emulation_validation ; python -m scripts.export_results_data
+cache/
+out/
+viewer/data/
+# 3D page data, rebuilt by: python -m scripts.record_sessions ; python -m scripts.build_replay_assets
+showcase/replay/

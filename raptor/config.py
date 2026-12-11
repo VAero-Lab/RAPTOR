@@ -383,6 +383,24 @@ class MissionConstraints:
         Required obstacle-free radius around takeoff/landing [m].
     emergency_landing_alt_margin : float
         Extra altitude margin above terrain for emergency scenarios [m].
+    enforce_agl_ceiling : bool
+        The AGL-ceiling switch. True (default) plans under the regulatory
+        ceiling, ``max_agl``. False relaxes it: the planner works to
+        ``relaxed_agl_ceiling_m`` instead, while compliance is still
+        assessed against ``regulatory_max_agl``, so every result keeps the
+        height waiver it *would* need. Prohibited airspace and the
+        clearance floor are untouched by this switch. Use
+        :meth:`relaxed` / :meth:`enforced` rather than editing defaults.
+    regulatory_max_agl : float
+        The legal ceiling compliance is reported against [m AGL].
+        RDAC 101.185: 122 m (400 ft).
+    relaxed_agl_ceiling_m : float
+        Operating ceiling when the switch is off [m AGL]. Default 150 m:
+        the statutory drone ceiling in Japan (Civil Aeronautics Act,
+        MLIT), and the minimum height for crewed VFR flight outside
+        congested areas (ICAO Annex 2 / SERA.5005(f)), so that drones
+        below it stay under normal crewed traffic. An assumption to be
+        swept (122, 150, 200, 300), not a legal value for Ecuador.
     max_path_segments : int
         Soft ceiling on the number of flight segments in a path. This is
         a cost bound, not a physical one: every segment is a power
@@ -412,6 +430,46 @@ class MissionConstraints:
     emergency_landing_alt_margin: float = 30.0   # m
     max_path_segments: int = 80
     max_maneuvers_per_km: float = 0.3            # maneuvers per km of leg distance
+    enforce_agl_ceiling: bool = True             # the AGL-ceiling switch
+    regulatory_max_agl: float = 122.0            # m AGL — RDAC 101.185
+    relaxed_agl_ceiling_m: float = 150.0         # m AGL — see docstring
+
+    def __post_init__(self):
+        # Relaxed: the planner's operating ceiling becomes the relaxed one.
+        # ``max_agl`` stays the single value every planning module reads,
+        # so one switch reaches the corridor builder, the design bounds,
+        # the terrain analyser and the penalties alike.
+        if not self.enforce_agl_ceiling:
+            self.max_agl = float(self.relaxed_agl_ceiling_m)
+
+    @property
+    def agl_enforced(self) -> bool:
+        """True when plans are held to the regulatory AGL ceiling."""
+        return bool(self.enforce_agl_ceiling)
+
+    @property
+    def compliance_ceiling_m(self) -> float:
+        """The ceiling compliance (and any height waiver) is measured
+        against [m AGL]: the regulatory one when relaxed, otherwise the
+        planning ceiling, which is what callers who set ``max_agl``
+        directly for a sensitivity study expect."""
+        return (float(self.max_agl) if self.enforce_agl_ceiling
+                else float(self.regulatory_max_agl))
+
+    def relaxed(self, ceiling_m: float = None) -> "MissionConstraints":
+        """A copy with the AGL ceiling relaxed to ``ceiling_m``
+        (default ``relaxed_agl_ceiling_m``)."""
+        import dataclasses
+        c = (self.relaxed_agl_ceiling_m if ceiling_m is None
+             else float(ceiling_m))
+        return dataclasses.replace(self, enforce_agl_ceiling=False,
+                                   relaxed_agl_ceiling_m=c)
+
+    def enforced(self) -> "MissionConstraints":
+        """A copy held to the regulatory AGL ceiling again."""
+        import dataclasses
+        return dataclasses.replace(self, enforce_agl_ceiling=True,
+                                   max_agl=float(self.regulatory_max_agl))
 
     def terrain_clearance_for_segment(self, segment_type: str) -> float:
         """Return the applicable terrain clearance for a segment type."""

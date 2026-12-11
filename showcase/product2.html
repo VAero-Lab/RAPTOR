@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPTOR · Product 2 · Live emulation service</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/p2.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/product2.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="crumbs"><a href="index.html">RAPTOR showcase</a> · Product 2</div>
+  <h1>RAPTOR as a live service: orders in, deliveries out</h1>
+  <p class="lede">The Product 1 simulator behind an HTTP and WebSocket API, with a scaled
+    real-time clock, 4D traffic deconfliction, background route optimisation for destinations
+    never seen before, and a browser client. Validated against Product 1 and under peaks,
+    congestion and failures.</p>
+  <p class="chart-note" id="built"></p>
+  <p class="cta-row"><a class="cta" href="replay2.html">Watch recorded sessions in 3D</a>
+    <span class="chart-note">Five sessions recorded from the running service, replayed over the terrain.</span></p>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>1 · Speed and fidelity</h2>
+    <p class="lead">An order is assigned, with an ETA, in well under a millisecond of engine time.
+      With traffic off the service reproduces Product 1 event for event; with deconfliction on it
+      is a different, more realistic model.</p>
+    <div class="grid2">
+      <div id="latency"></div>
+      <div id="crosscheck-bars"></div>
+    </div>
+    <div class="card" id="crosscheck" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>2 · Demand peaks</h2>
+    <p class="lead">Lab and medication demand multiplied between 10:00 and 14:00, with a blood and
+      emergency-kit surge on top. The dispatcher protects emergencies; routine work absorbs the peak.</p>
+    <div class="grid2">
+      <div id="peaks-ontime"></div>
+      <div id="peaks-emergency"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Airspace congestion</h2>
+    <p class="lead">Every departure reserves a 4D tube. Conflicts are resolved by a departure delay,
+      then an altitude layer inside the 60–150 m AGL band, then a re-route request. A burst of 12
+      emergency launches and background helicopter and drone traffic load the sky.</p>
+    <div class="grid2">
+      <div id="cong-held"></div>
+      <div id="cong-delay"></div>
+    </div>
+    <div class="card" id="cong-table" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>4 · Failures and the unknown</h2>
+    <div class="grid2">
+      <div id="failure"></div>
+      <div id="cache"></div>
+      <div id="unknown-time"></div>
+      <div id="unknown-energy"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5 · Inputs</h2>
+    <div class="card" id="inputs"></div>
+  </section>
+
+  <section>
+    <h2>6 · Watch it, then try it live</h2>
+    <div class="launch">
+      <div class="card">
+        <h3>Recorded sessions in 3D</h3>
+        <p>The service's own event stream, routes, 4D reservations and KPIs, recorded during five scripted
+          sessions and replayed with an operations log. Nothing is re-simulated.</p>
+        <p><a class="cta" href="replay2.html">Open the recorded sessions</a></p>
+        <p class="chips-row"><a href="replay2.html#nominal">nominal day</a> · <a href="replay2.html#peak">demand peak ×3</a> ·
+          <a href="replay2.html#congestion">shared airspace</a> · <a href="replay2.html#failure">aircraft failures</a> ·
+          <a href="replay2.html#unknown">unmapped points</a></p>
+      </div>
+      <div class="card">
+        <h3>Live client (CesiumJS)</h3>
+        <p>Start the service, then open the client it serves. Click a facility to order to it,
+          shift-click the map for an arbitrary point, load a scenario preset, change the clock
+          speed, show the 4D reservations, record a video.</p>
+        <pre>pip install -e '.[service]'
+python -m scripts.run_service --speed 60 --start
+# http://localhost:8765/viewer/live.html</pre>
+      </div>
+      <div class="card">
+        <h3>API</h3>
+        <p>REST for orders, fleet, trajectories, scenario, clock, zones and KPIs; a WebSocket
+          event stream. Interactive docs at <code>/docs</code> on the running service.</p>
+        <pre>curl -X POST localhost:8765/v1/orders \
+  -H 'content-type: application/json' \
+  -d @docs/api/examples/order_request_facility.json</pre>
+        <p style="margin-top:8px"><a href="../docs/api/README.md">docs/api/README.md</a> ·
+          <a href="../docs/api/openapi.json">openapi.json</a> ·
+          <a href="../docs/event_schema.md">event schema</a></p>
+      </div>
+      <div class="card">
+        <h3>Data for post-processing</h3>
+        <p>Per-realization KPIs and traffic metrics for every validation step, as CSV.</p>
+        <pre>python -m scripts.export_results_data
+# out/emulation/data/*.csv, out/emulation/tables.md</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7 · Figures</h2>
+    <p class="lead">Validation figures E1–E6 (click to enlarge; PDFs in <code>out/emulation/figures</code>).</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <p class="caveat">Ground-handling times, repair times, the catalogue, surge shapes and weather
+    transition probabilities are synthetic draws from researched ranges; each realization is a
+    different draw. Pack fade is not simulated, re-routes are requested but not flown, and there
+    is no building check below the 30 m DEM. Details: <code>docs/ROUND5.md</code> and
+    <code>docs/emulation_research.md</code>.</p>
+</main>
+</body>
+</html>

@@ -361,6 +361,9 @@ class MissionPlanner:
                                                 SOC_initial=current_soc,
                                                 SOC_min=leg_min_soc)
             terrain_report = self.terrain_analyzer.analyze(fp)
+            if air is not None:
+                from .airspace import effective_airspace
+                air = effective_airspace(air, self.constraints)
             airspace_report = air.check_path(fp) if air else None
 
             # SOC coupling. Advanced on the energy that leaves the

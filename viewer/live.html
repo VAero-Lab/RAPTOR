@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAPTOR Ops Twin — live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="cesium"></div>
+
+<aside id="panel">
+  <header>
+    <h1>RAPTOR Ops Twin <span class="muted">live</span></h1>
+    <p id="svc" class="muted">connecting…</p>
+  </header>
+
+  <section>
+    <h2>Clock <span id="clock-t" class="mono"></span></h2>
+    <div class="row buttons">
+      <button id="c-start">▶</button><button id="c-pause">❚❚</button>
+      <button data-speed="1">×1</button><button data-speed="10">×10</button>
+      <button data-speed="60">×60</button><button data-speed="600">×600</button>
+      <button id="c-step">+10 min</button>
+    </div>
+  </section>
+
+  <section>
+    <label for="scen">Scenario</label>
+    <div class="row"><select id="scen">
+      <option value="nominal">nominal day</option>
+      <option value="peak3">demand peak ×3 (10:00–14:00)</option>
+      <option value="congestion">congestion (background traffic, 150 m separation)</option>
+      <option value="failure">aircraft failure at 11:00</option>
+      <option value="wind">high wind / rain (weather windows)</option>
+    </select><button id="scen-load">load</button></div>
+    <div class="slider"><span>seed</span><input id="seed" type="number" value="0" min="0" style="width:60px"><span></span></div>
+    <p id="scen-info" class="muted"></p>
+  </section>
+
+  <section>
+    <h2>Inject an order</h2>
+    <div class="form">
+      <select id="o-type"><option>emergency_kit</option><option>blood_product</option>
+        <option>medication</option><option>lab_sample</option></select>
+      <select id="o-urg"><option>emergency</option><option>urgent</option><option>routine</option></select>
+      <input id="o-kg" type="number" value="1.5" step="0.1" min="0.1" max="2.5"> kg
+    </div>
+    <p class="muted">Destination: click a facility, or shift-click the map for an arbitrary point.
+      Origin (optional, needed for lab samples): alt-click a facility.</p>
+    <p id="o-dest" class="mono">–</p>
+    <button id="o-send" disabled>send order</button>
+    <p id="o-result" class="muted"></p>
+  </section>
+
+  <section>
+    <h2>KPIs <span class="muted">(live)</span></h2>
+    <table id="kpis"></table>
+  </section>
+
+  <section>
+    <h2>Orders</h2>
+    <div id="orders" class="orders"></div>
+    <div id="inspect" class="inspect"></div>
+  </section>
+
+  <section>
+    <div class="row toggles">
+      <label class="inline"><input type="checkbox" id="t-zones" checked> zones</label>
+      <label class="inline"><input type="checkbox" id="t-tubes"> 4D reservations</label>
+      <label class="inline"><input type="checkbox" id="t-trails" checked> trails</label>
+      <label class="inline"><input type="checkbox" id="t-labels" checked> SOC labels</label>
+    </div>
+    <button id="rec">● record</button> <span id="rec-info" class="muted"></span>
+  </section>
+  <footer class="muted">Thin client: every decision comes from the RAPTOR service
+    (<span id="api"></span>). Demand, fleet and costs are placeholder assumptions.</footer>
+</aside>
+
+<div id="banner" hidden></div>
+<div id="loading">Loading terrain…</div>
+<script src="live.js"></script>
+</body>
+</html>

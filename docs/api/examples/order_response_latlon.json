@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "order_id": "m00002",
+ "status": "queued",
+ "base_id": "h-san-bartolo",
+ "aircraft_id": null,
+ "legs": [
+  {
+   "leg_ref": "h-san-bartolo>pt-0001@va23/150",
+   "from_id": "h-san-bartolo",
+   "to_id": "pt-0001",
+   "payload_kg": 1.0,
+   "waypoints": [
+    {
+     "lat": -0.2687,
+     "lon": -78.5287,
+     "alt_amsl": 2857.1,
+     "agl": 0.0,
+     "t_offset_s": 0.0,
+     "segment_type": "VTOL_ASCEND"
+    },
+    {
+     "lat": -0.2687,
+     "lon": -78.5287,
+     "alt_amsl": 2977.1,
+     "agl": 120.0,
+     "t_offset_s": 45.01,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.2502,
+     "lon": -78.5203,
+     "alt_amsl": 2946.884672272778,
+     "agl": 120.0,
+     "t_offset_s": 135.39,
+     "segment_type": "VTOL_DESCEND"
+    },
+    {
+     "lat": -0.2502,
+     "lon": -78.5203,
+     "alt_amsl": 2826.884672272778,
+     "agl": 0.0,
+     "t_offset_s": 180.4,
+     "segment_type": "END"
+    }
+   ],
+   "energy_wh": 40.48,
+   "time_s": 180.4,
+   "source": "estimated"
+  },
+  {
+   "leg_ref": "pt-0001>h-san-bartolo@va23/150",
+   "from_id": "pt-0001",
+   "to_id": "h-san-bartolo",
+   "payload_kg": 0.0,
+   "waypoints": [
+    {
+     "lat": -0.2502,
+     "lon": -78.5203,
+     "alt_amsl": 2826.884672272778,
+     "agl": 0.0,
+     "t_offset_s": 0.0,
+     "segment_type": "VTOL_ASCEND"
+    },
+    {
+     "lat": -0.2502,
+     "lon": -78.5203,
+     "alt_amsl": 2946.884672272778,
+     "agl": 120.0,
+     "t_offset_s": 45.01,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.2687,
+     "lon": -78.5287,
+     "alt_amsl": 2977.1,
+     "agl": 120.0,
+     "t_offset_s": 135.39,
+     "segment_type": "VTOL_DESCEND"
+    },
+    {
+     "lat": -0.2687,
+     "lon": -78.5287,
+     "alt_amsl": 2857.1,
+     "agl": 0.0,
+     "t_offset_s": 180.4,
+     "segment_type": "END"
+    }
+   ],
+   "energy_wh": 39.68,
+   "time_s": 180.4,
+   "source": "estimated"
+  }
+ ],
+ "eta_departure": null,
+ "eta_delivery": null,
+ "deadline": 39600.0,
+ "flight_time_s": 360.8,
+ "energy_wh": 80.16,
+ "soc_after": 0.9075,
+ "compliance": {
+  "level": "estimated",
+  "safe": true,
+  "blocked": false,
+  "waiver_m": 0.0,
+  "max_agl_m": 120.0
+ },
+ "agl_enforced": false,
+ "source": "estimated",
+ "job_id": null,
+ "reason": "waiting for an aircraft",
+ "latency_ms": 56.694
+}

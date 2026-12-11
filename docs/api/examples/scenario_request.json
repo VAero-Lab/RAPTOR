@@ -1,0 +1,10 @@
+{
+ "name": "nominal",
+ "seed": 0,
+ "dispatcher": "greedy",
+ "separation": {
+  "horizontal_m": 100,
+  "vertical_m": 20,
+  "time_buffer_s": 60
+ }
+}

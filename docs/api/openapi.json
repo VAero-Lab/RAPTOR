@@ -1,0 +1,1976 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "RAPTOR service",
+  "description": "RAPTOR as a live operations engine: orders in, assignments and 4D trajectories out, events streamed. Schema 1.0; events 1.1. Times are emulation seconds since 00:00 of day 1.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/v1/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/network": {
+   "get": {
+    "summary": "Network",
+    "operationId": "network_v1_network_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/facilities": {
+   "get": {
+    "summary": "Facilities",
+    "operationId": "facilities_v1_facilities_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/orders": {
+   "post": {
+    "summary": "Create Order",
+    "operationId": "create_order_v1_orders_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Assignment"
+        }
+       }
+      }
+     },
+     "202": {
+      "description": "Answered with an estimate; a route is being optimised (job_id).",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Assignment"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Not a feasible order."
+     }
+    }
+   }
+  },
+  "/v1/orders/{order_id}": {
+   "get": {
+    "summary": "Get Order",
+    "operationId": "get_order_v1_orders__order_id__get",
+    "parameters": [
+     {
+      "name": "order_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Order Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Cancel Order",
+    "operationId": "cancel_order_v1_orders__order_id__delete",
+    "parameters": [
+     {
+      "name": "order_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Order Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/fleet": {
+   "get": {
+    "summary": "Fleet",
+    "operationId": "fleet_v1_fleet_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fleet"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/aircraft/{aircraft_id}/fail": {
+   "post": {
+    "summary": "Fail",
+    "operationId": "fail_v1_aircraft__aircraft_id__fail_post",
+    "parameters": [
+     {
+      "name": "aircraft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aircraft Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/trajectories/{leg_ref}": {
+   "get": {
+    "summary": "Trajectory",
+    "operationId": "trajectory_v1_trajectories__leg_ref__get",
+    "parameters": [
+     {
+      "name": "leg_ref",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Leg Ref"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Trajectory"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sim/scenario": {
+   "post": {
+    "summary": "Scenario ",
+    "operationId": "scenario__v1_sim_scenario_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScenarioRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScenarioInfo"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sim/clock": {
+   "get": {
+    "summary": "Get Clock",
+    "operationId": "get_clock_v1_sim_clock_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClockState"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Clock",
+    "operationId": "clock_v1_sim_clock_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClockCommand"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClockState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/sim/zones": {
+   "post": {
+    "summary": "Add Zone",
+    "operationId": "add_zone_v1_sim_zones_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TempZoneSpec"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/kpis": {
+   "get": {
+    "summary": "Kpis",
+    "operationId": "kpis_v1_kpis_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KPIs"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/traffic": {
+   "get": {
+    "summary": "Traffic",
+    "operationId": "traffic_v1_traffic_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/jobs/{job_id}": {
+   "get": {
+    "summary": "Job",
+    "operationId": "job_v1_jobs__job_id__get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AircraftState": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "base_id": {
+      "type": "string",
+      "title": "Base Id"
+     },
+     "state": {
+      "type": "string",
+      "title": "State"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "alt_amsl": {
+      "type": "number",
+      "title": "Alt Amsl"
+     },
+     "soc": {
+      "type": "number",
+      "title": "Soc"
+     },
+     "payload_kg": {
+      "type": "number",
+      "title": "Payload Kg"
+     },
+     "order_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Order Ids"
+     },
+     "leg_ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Leg Ref"
+     },
+     "failed": {
+      "type": "boolean",
+      "title": "Failed",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "base_id",
+     "state",
+     "lat",
+     "lon",
+     "alt_amsl",
+     "soc",
+     "payload_kg",
+     "order_ids"
+    ],
+    "title": "AircraftState"
+   },
+   "Assignment": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "order_id": {
+      "type": "string",
+      "title": "Order Id"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "assigned",
+       "queued",
+       "failed",
+       "cancelled",
+       "picked_up",
+       "delivered"
+      ],
+      "title": "Status"
+     },
+     "base_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Base Id"
+     },
+     "aircraft_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aircraft Id"
+     },
+     "legs": {
+      "items": {
+       "$ref": "#/components/schemas/LegPlan"
+      },
+      "type": "array",
+      "title": "Legs",
+      "default": []
+     },
+     "eta_departure": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eta Departure"
+     },
+     "eta_delivery": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eta Delivery"
+     },
+     "deadline": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline"
+     },
+     "flight_time_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Flight Time S"
+     },
+     "energy_wh": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Energy Wh"
+     },
+     "soc_after": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Soc After"
+     },
+     "compliance": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Compliance"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "agl_enforced": {
+      "type": "boolean",
+      "title": "Agl Enforced"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "cache",
+       "optimized",
+       "estimated"
+      ],
+      "title": "Source"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason",
+      "default": ""
+     },
+     "latency_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latency Ms",
+      "description": "Wall time the engine took to answer."
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "order_id",
+     "status",
+     "agl_enforced",
+     "source"
+    ],
+    "title": "Assignment",
+    "description": "What the engine decided for one order.  [contract]\n\n``status = \"assigned\"``: an aircraft is committed and the ETAs are\nthe plan. ``status = \"queued\"``: no aircraft can take it now; the\nlegs are the planned mission from ``base_id`` and the ETAs are\n``null`` until an ``order_assigned`` event fixes them. ``failed``:\nno feasible service (``reason`` says why)."
+   },
+   "ClockCommand": {
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "start",
+       "pause",
+       "step",
+       "set_speed",
+       "run_until",
+       "finish"
+      ],
+      "title": "Action"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed",
+      "description": "Real time x k; ignored in afap mode."
+     },
+     "step_s": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Step S"
+     },
+     "until_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Until S"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "realtime",
+         "afap"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "action"
+    ],
+    "title": "ClockCommand"
+   },
+   "ClockState": {
+    "properties": {
+     "t": {
+      "type": "number",
+      "title": "T"
+     },
+     "running": {
+      "type": "boolean",
+      "title": "Running"
+     },
+     "mode": {
+      "type": "string",
+      "title": "Mode"
+     },
+     "speed": {
+      "type": "number",
+      "title": "Speed"
+     },
+     "horizon_s": {
+      "type": "number",
+      "title": "Horizon S"
+     },
+     "finished": {
+      "type": "boolean",
+      "title": "Finished"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "t",
+     "running",
+     "mode",
+     "speed",
+     "horizon_s",
+     "finished"
+    ],
+    "title": "ClockState"
+   },
+   "Compliance": {
+    "properties": {
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "safe": {
+      "type": "boolean",
+      "title": "Safe"
+     },
+     "blocked": {
+      "type": "boolean",
+      "title": "Blocked"
+     },
+     "waiver_m": {
+      "type": "number",
+      "title": "Waiver M",
+      "description": "Height above the 122 m AGL regulatory ceiling the route needs (0 = none)."
+     },
+     "max_agl_m": {
+      "type": "number",
+      "title": "Max Agl M"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "level",
+     "safe",
+     "blocked",
+     "waiver_m",
+     "max_agl_m"
+    ],
+    "title": "Compliance"
+   },
+   "FailureSpec": {
+    "properties": {
+     "t_s": {
+      "type": "number",
+      "title": "T S"
+     },
+     "aircraft_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Aircraft Id",
+      "description": "Default: a random aircraft (seeded)."
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "t_s"
+    ],
+    "title": "FailureSpec"
+   },
+   "Fleet": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "t": {
+      "type": "number",
+      "title": "T"
+     },
+     "aircraft": {
+      "items": {
+       "$ref": "#/components/schemas/AircraftState"
+      },
+      "type": "array",
+      "title": "Aircraft"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "t",
+     "aircraft"
+    ],
+    "title": "Fleet"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "raptor_version": {
+      "type": "string",
+      "title": "Raptor Version"
+     },
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "event_schema_version": {
+      "type": "string",
+      "title": "Event Schema Version"
+     },
+     "leg_table_hash": {
+      "type": "string",
+      "title": "Leg Table Hash"
+     },
+     "leg_table": {
+      "type": "string",
+      "title": "Leg Table"
+     },
+     "n_legs": {
+      "type": "integer",
+      "title": "N Legs"
+     },
+     "agl_enforced": {
+      "type": "boolean",
+      "title": "Agl Enforced"
+     },
+     "ceiling_m": {
+      "type": "number",
+      "title": "Ceiling M"
+     },
+     "scenario": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scenario"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "status",
+     "raptor_version",
+     "event_schema_version",
+     "leg_table_hash",
+     "leg_table",
+     "n_legs",
+     "agl_enforced",
+     "ceiling_m"
+    ],
+    "title": "Health"
+   },
+   "JobStatus": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "done",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "pairs": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Pairs"
+     },
+     "submitted_wall": {
+      "type": "number",
+      "title": "Submitted Wall"
+     },
+     "finished_wall": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished Wall"
+     },
+     "wall_time_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wall Time S"
+     },
+     "order_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Order Ids",
+      "default": []
+     },
+     "error": {
+      "type": "string",
+      "title": "Error",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "job_id",
+     "status",
+     "pairs",
+     "submitted_wall"
+    ],
+    "title": "JobStatus"
+   },
+   "KPIs": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "t": {
+      "type": "number",
+      "title": "T"
+     },
+     "kpis": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Kpis"
+     },
+     "traffic": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Traffic"
+     },
+     "latency_ms": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Latency Ms"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "t",
+     "kpis",
+     "traffic",
+     "latency_ms"
+    ],
+    "title": "KPIs"
+   },
+   "LatLon": {
+    "properties": {
+     "lat": {
+      "type": "number",
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Lon"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "lat",
+     "lon"
+    ],
+    "title": "LatLon"
+   },
+   "LegPlan": {
+    "properties": {
+     "leg_ref": {
+      "type": "string",
+      "title": "Leg Ref"
+     },
+     "from_id": {
+      "type": "string",
+      "title": "From Id"
+     },
+     "to_id": {
+      "type": "string",
+      "title": "To Id"
+     },
+     "payload_kg": {
+      "type": "number",
+      "title": "Payload Kg"
+     },
+     "waypoints": {
+      "items": {
+       "$ref": "#/components/schemas/Waypoint"
+      },
+      "type": "array",
+      "title": "Waypoints"
+     },
+     "energy_wh": {
+      "type": "number",
+      "title": "Energy Wh"
+     },
+     "time_s": {
+      "type": "number",
+      "title": "Time S"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "cache",
+       "optimized",
+       "estimated"
+      ],
+      "title": "Source"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "leg_ref",
+     "from_id",
+     "to_id",
+     "payload_kg",
+     "waypoints",
+     "energy_wh",
+     "time_s",
+     "source"
+    ],
+    "title": "LegPlan"
+   },
+   "OrderRequest": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "order_type": {
+      "type": "string",
+      "enum": [
+       "medication",
+       "lab_sample",
+       "blood_product",
+       "emergency_kit"
+      ],
+      "title": "Order Type"
+     },
+     "urgency": {
+      "type": "string",
+      "enum": [
+       "routine",
+       "urgent",
+       "emergency"
+      ],
+      "title": "Urgency"
+     },
+     "origin_facility_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Origin Facility Id"
+     },
+     "origin_latlon": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "destination_facility_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination Facility Id"
+     },
+     "destination_latlon": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "payload_kg": {
+      "type": "number",
+      "maximum": 10.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Payload Kg"
+     },
+     "requested_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requested At",
+      "description": "Emulation time [s]; default: now."
+     },
+     "deadline": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline",
+      "description": "Absolute emulation time [s]; default: the urgency's response target."
+     },
+     "item_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Item Id",
+      "description": "Catalogue item (data/emulation_priors.json), optional."
+     },
+     "client_ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Ref"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "order_type",
+     "urgency",
+     "payload_kg"
+    ],
+    "title": "OrderRequest",
+    "description": "A delivery request.\n\nThe destination is a facility id **or** a lat/lon (an arbitrary drop\npoint: served at once with a straight-line estimate while the route\nis optimised in the background). The origin is optional: without one,\nthe item comes from the nearest supplier the network can fly to\n(blood bank, laboratory, pharmacy \u2014 the Product 4 flow rules) or, for\na lat/lon destination, from the base that serves it."
+   },
+   "OrderStatus": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "order_id": {
+      "type": "string",
+      "title": "Order Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "order_type": {
+      "type": "string",
+      "title": "Order Type"
+     },
+     "urgency": {
+      "type": "string",
+      "title": "Urgency"
+     },
+     "requester_id": {
+      "type": "string",
+      "title": "Requester Id"
+     },
+     "pickup_id": {
+      "type": "string",
+      "title": "Pickup Id"
+     },
+     "dropoff_id": {
+      "type": "string",
+      "title": "Dropoff Id"
+     },
+     "created_at": {
+      "type": "number",
+      "title": "Created At"
+     },
+     "deadline": {
+      "type": "number",
+      "title": "Deadline"
+     },
+     "assignment": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Assignment"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "delivered_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delivered At"
+     },
+     "history": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "History",
+      "default": []
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "order_id",
+     "status",
+     "order_type",
+     "urgency",
+     "requester_id",
+     "pickup_id",
+     "dropoff_id",
+     "created_at",
+     "deadline"
+    ],
+    "title": "OrderStatus"
+   },
+   "ScenarioInfo": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "seed": {
+      "type": "integer",
+      "title": "Seed"
+     },
+     "realization": {
+      "type": "integer",
+      "title": "Realization"
+     },
+     "n_generated_orders": {
+      "type": "integer",
+      "title": "N Generated Orders"
+     },
+     "open_bases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Open Bases"
+     },
+     "fleet": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Fleet"
+     },
+     "synthetic_inputs": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Synthetic Inputs"
+     },
+     "background_flights": {
+      "type": "integer",
+      "title": "Background Flights"
+     },
+     "temp_zones": {
+      "type": "integer",
+      "title": "Temp Zones"
+     },
+     "no_fly_windows": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "No Fly Windows"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "seed",
+     "realization",
+     "n_generated_orders",
+     "open_bases",
+     "fleet",
+     "synthetic_inputs",
+     "background_flights",
+     "temp_zones",
+     "no_fly_windows"
+    ],
+    "title": "ScenarioInfo"
+   },
+   "ScenarioRequest": {
+    "properties": {
+     "schema_version": {
+      "type": "string",
+      "title": "Schema Version",
+      "default": "1.0"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "default": "nominal"
+     },
+     "seed": {
+      "type": "integer",
+      "title": "Seed",
+      "default": 0
+     },
+     "realization": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Realization",
+      "description": "Synthetic facility realization (Product 4) and emulation-input draw.",
+      "default": 0
+     },
+     "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Duration S",
+      "default": 86400.0
+     },
+     "dispatcher": {
+      "type": "string",
+      "enum": [
+       "greedy",
+       "batching"
+      ],
+      "title": "Dispatcher",
+      "default": "greedy"
+     },
+     "wind_case": {
+      "type": "string",
+      "enum": [
+       "calm",
+       "annual_mean",
+       "windiest_month"
+      ],
+      "title": "Wind Case",
+      "default": "calm"
+     },
+     "generate_orders": {
+      "type": "boolean",
+      "title": "Generate Orders",
+      "default": true
+     },
+     "demand_multiplier": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Demand Multiplier",
+      "default": 1.0
+     },
+     "surges": {
+      "items": {
+       "$ref": "#/components/schemas/SurgeSpec"
+      },
+      "type": "array",
+      "title": "Surges",
+      "default": []
+     },
+     "order_types": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "enum": [
+          "medication",
+          "lab_sample",
+          "blood_product",
+          "emergency_kit"
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Order Types"
+     },
+     "use_catalogue": {
+      "type": "boolean",
+      "title": "Use Catalogue",
+      "description": "Tag generated orders with catalogue items and their transport limits (cold-chain hard deadlines).",
+      "default": false
+     },
+     "failures": {
+      "items": {
+       "$ref": "#/components/schemas/FailureSpec"
+      },
+      "type": "array",
+      "title": "Failures",
+      "default": []
+     },
+     "mtbf_h": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mtbf H"
+     },
+     "no_fly": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "No Fly",
+      "default": []
+     },
+     "weather": {
+      "type": "boolean",
+      "title": "Weather",
+      "description": "Draw rain no-fly windows from the priors (Markov chain).",
+      "default": false
+     },
+     "traffic": {
+      "type": "boolean",
+      "title": "Traffic",
+      "description": "4D reservations and deconfliction on every departure.",
+      "default": true
+     },
+     "separation": {
+      "$ref": "#/components/schemas/SeparationSpec",
+      "default": {
+       "horizontal_m": 100.0,
+       "vertical_m": 20.0,
+       "time_buffer_s": 60.0,
+       "strategy": "delay_first"
+      }
+     },
+     "background_traffic": {
+      "type": "boolean",
+      "title": "Background Traffic",
+      "default": false
+     },
+     "temp_zones": {
+      "items": {
+       "$ref": "#/components/schemas/TempZoneSpec"
+      },
+      "type": "array",
+      "title": "Temp Zones",
+      "default": []
+     },
+     "leg_noise_sigma": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Leg Noise Sigma",
+      "default": 0.0
+     },
+     "ops_from_priors": {
+      "type": "boolean",
+      "title": "Ops From Priors",
+      "description": "Ground times from the emulation priors (synthetic draw) instead of the Product 4 defaults.",
+      "default": false
+     },
+     "fleet_delta": {
+      "type": "integer",
+      "title": "Fleet Delta",
+      "description": "Aircraft added (+) or removed (-) at every open base.",
+      "default": 0
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ScenarioRequest",
+    "description": "Load a scenario; replaces the running one.  [contract]"
+   },
+   "SeparationSpec": {
+    "properties": {
+     "horizontal_m": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Horizontal M",
+      "default": 100.0
+     },
+     "vertical_m": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Vertical M",
+      "default": 20.0
+     },
+     "time_buffer_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Time Buffer S",
+      "default": 60.0
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "delay_first",
+       "altitude_first"
+      ],
+      "title": "Strategy",
+      "default": "delay_first"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "SeparationSpec"
+   },
+   "SurgeSpec": {
+    "properties": {
+     "t_start_s": {
+      "type": "number",
+      "title": "T Start S"
+     },
+     "t_end_s": {
+      "type": "number",
+      "title": "T End S"
+     },
+     "multiplier": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Multiplier"
+     },
+     "order_types": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "enum": [
+          "medication",
+          "lab_sample",
+          "blood_product",
+          "emergency_kit"
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Order Types"
+     },
+     "centre": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LatLon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "radius_km": {
+      "type": "number",
+      "title": "Radius Km",
+      "default": 0.0
+     },
+     "urgency_split": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "propertyNames": {
+         "enum": [
+          "routine",
+          "urgent",
+          "emergency"
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urgency Split"
+     },
+     "ramp_s": {
+      "type": "number",
+      "title": "Ramp S",
+      "default": 0.0
+     },
+     "label": {
+      "type": "string",
+      "title": "Label",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "t_start_s",
+     "t_end_s",
+     "multiplier"
+    ],
+    "title": "SurgeSpec"
+   },
+   "TempZoneSpec": {
+    "properties": {
+     "centre": {
+      "$ref": "#/components/schemas/LatLon"
+     },
+     "radius_km": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Radius Km"
+     },
+     "t_start_s": {
+      "type": "number",
+      "title": "T Start S"
+     },
+     "t_end_s": {
+      "type": "number",
+      "title": "T End S"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "centre",
+     "radius_km",
+     "t_start_s",
+     "t_end_s"
+    ],
+    "title": "TempZoneSpec"
+   },
+   "Trajectory": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "const": "Feature",
+      "title": "Type",
+      "default": "Feature"
+     },
+     "geometry": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Geometry"
+     },
+     "properties": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Properties"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "geometry",
+     "properties"
+    ],
+    "title": "Trajectory",
+    "description": "GeoJSON Feature: a LineString Z with one time offset per vertex."
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Waypoint": {
+    "properties": {
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "alt_amsl": {
+      "type": "number",
+      "title": "Alt Amsl"
+     },
+     "agl": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Agl"
+     },
+     "t_offset_s": {
+      "type": "number",
+      "title": "T Offset S"
+     },
+     "segment_type": {
+      "type": "string",
+      "title": "Segment Type"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "lat",
+     "lon",
+     "alt_amsl",
+     "agl",
+     "t_offset_s",
+     "segment_type"
+    ],
+    "title": "Waypoint"
+   }
+  }
+ }
+}

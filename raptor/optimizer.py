@@ -70,6 +70,21 @@ PENALTY_TERMS = ("corridor", "prohibited", "ceiling", "soc", "time",
                  "endpoint", "permit", "waiver", "activation")
 
 
+
+def _inside(x, bounds, rel: float = 1e-9) -> np.ndarray:
+    """``x`` clipped a hair inside ``bounds``.
+
+    SciPy's differential evolution checks the initial guess in its own
+    scaled [0, 1] space; a value clipped exactly onto a bound can scale to
+    1 + 1e-16 and be rejected ("Some entries in x0 lay outside the
+    specified bounds"). That crashed 18 of 1980 legs of the network leg
+    table, which then fell back to an unoptimised corridor.
+    """
+    lo = np.array([b[0] for b in bounds], float)
+    hi = np.array([b[1] for b in bounds], float)
+    pad = rel * np.maximum(hi - lo, 0.0)
+    return np.clip(np.asarray(x, float), lo + pad, hi - pad)
+
 class OptMode(Enum):
     """Optimization objective type."""
     ENERGY = "energy"       # Minimize battery consumption
@@ -332,6 +347,18 @@ class PathOptimizer:
 
     # ── Shared constraint evaluation ──────────────────────────────────────
 
+    def _effective_airspace(self, airspace):
+        """Airspace under the AGL-ceiling switch, cached per manager."""
+        if airspace is None or self.constraints.agl_enforced:
+            return airspace
+        cache = self.__dict__.setdefault("_airspace_cache", {})
+        key = (id(airspace), float(self.constraints.max_agl))
+        if key not in cache:
+            from .airspace import effective_airspace
+            cache[key] = (airspace, effective_airspace(airspace,
+                                                       self.constraints))
+        return cache[key][1]
+
     def _score(self, fp: FlightPath, energy_result, min_soc: float,
                max_flight_time: float, airspace=None,
                ceiling_waivable: bool = False) -> PenaltyBreakdown:
@@ -344,6 +371,7 @@ class PathOptimizer:
         penalty-free and infeasible at the same time.
         """
         terrain_report = self.terrain_analyzer.analyze(fp)
+        airspace = self._effective_airspace(airspace)
         air_report = airspace.check_path(fp) if airspace is not None else None
 
         alt_error = 0.0
@@ -572,7 +600,7 @@ class PathOptimizer:
             result = differential_evolution(
                 objective,
                 bounds=bounds,
-                x0=theta_0,
+                x0=_inside(theta_0, bounds),
                 maxiter=maxiter,
                 popsize=popsize,
                 tol=tol,
@@ -1126,7 +1154,7 @@ class PathOptimizer:
                 feas = differential_evolution(
                     constraint_only,
                     bounds=bounds,
-                    x0=theta_0,
+                    x0=_inside(theta_0, bounds),
                     maxiter=fmax,
                     popsize=max(popsize // 2, 4),
                     tol=tol,
@@ -1158,7 +1186,7 @@ class PathOptimizer:
             result = differential_evolution(
                 objective,
                 bounds=bounds,
-                x0=theta_0,
+                x0=_inside(theta_0, bounds),
                 maxiter=maxiter,
                 popsize=popsize,
                 tol=tol,

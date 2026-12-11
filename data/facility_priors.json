@@ -1,0 +1,75 @@
+{
+ "schema_version": "1.0",
+ "status": "ASSUMPTIONS, NOT FACTS. Starting values from the ROUND5 specification (§3.3), to be edited and swept. Nothing here is measured or sourced unless a 'source' says so.",
+ "typology": {
+  "puesto_salud": {
+   "p_pharmacy": 0.3, "p_clinical_lab": 0.0, "p_blood_bank": 0.0, "p_emergency": 0.0,
+   "hours": "daytime", "beds": [0, 0],
+   "landing_area": {"open_ground": 0.3, "none": 0.7}, "pads": [0, 1], "p_can_host_base": 0.0
+  },
+  "centro_salud_a": {
+   "p_pharmacy": 0.6, "p_clinical_lab": 0.2, "p_blood_bank": 0.0, "p_emergency": 0.0,
+   "hours": "daytime", "beds": [0, 0],
+   "landing_area": {"open_ground": 0.4, "none": 0.6}, "pads": [0, 1], "p_can_host_base": 0.05
+  },
+  "centro_salud_b": {
+   "p_pharmacy": 0.9, "p_clinical_lab": 0.8, "p_blood_bank": 0.0, "p_emergency": 0.0,
+   "hours": "extended", "beds": [0, 0],
+   "landing_area": {"open_ground": 0.5, "rooftop": 0.1, "none": 0.4}, "pads": [1, 1], "p_can_host_base": 0.2
+  },
+  "centro_salud_c": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 0.2, "p_emergency": 1.0,
+   "hours": "24h", "beds": [5, 20],
+   "landing_area": {"open_ground": 0.6, "rooftop": 0.2, "none": 0.2}, "pads": [1, 2], "p_can_host_base": 0.4
+  },
+  "hospital_dia": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 0.2, "p_emergency": 0.5,
+   "hours": "extended", "beds": [0, 10],
+   "landing_area": {"open_ground": 0.5, "rooftop": 0.2, "none": 0.3}, "pads": [1, 1], "p_can_host_base": 0.4,
+   "note": "Not in the specification's table; interpolated between tipo C and hospital básico."
+  },
+  "hospital_basico": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 0.5, "p_emergency": 1.0,
+   "hours": "24h", "beds": [15, 70],
+   "landing_area": {"open_ground": 0.6, "rooftop": 0.2, "helipad": 0.1, "none": 0.1}, "pads": [1, 2], "p_can_host_base": 0.6
+  },
+  "hospital_general": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 0.9, "p_emergency": 1.0,
+   "hours": "24h", "beds": [70, 300],
+   "landing_area": {"helipad": 0.2, "rooftop": 0.4, "open_ground": 0.3, "none": 0.1}, "pads": [2, 2], "p_can_host_base": 0.8
+  },
+  "hospital_especializado": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 1.0, "p_emergency": 0.8,
+   "hours": "24h", "beds": [100, 600],
+   "landing_area": {"helipad": 0.4, "rooftop": 0.4, "open_ground": 0.2}, "pads": [2, 3], "p_can_host_base": 0.9
+  },
+  "hospital_especialidades": {
+   "p_pharmacy": 1.0, "p_clinical_lab": 1.0, "p_blood_bank": 1.0, "p_emergency": 1.0,
+   "hours": "24h", "beds": [100, 600],
+   "landing_area": {"helipad": 0.4, "rooftop": 0.4, "open_ground": 0.2}, "pads": [2, 3], "p_can_host_base": 0.9
+  }
+ },
+ "private_can_host_base_factor": 0.5,
+ "private_can_host_base_note": "A private facility needs an agreement before it can host a base.",
+ "landing_area_m2": {
+  "helipad": [150, 700],
+  "rooftop": [100, 600],
+  "open_ground": [200, 2000]
+ },
+ "pad_sizing": {
+  "largest_vehicle_dimension_m": 2.5,
+  "largest_vehicle": "VA25 (2.5 m span, data/vehicles/va25.json)",
+  "fato_factor": 1.5,
+  "safety_margin_m": 3.0,
+  "rule": "pad side = fato_factor * D + 2 * max(safety_margin_m, 0.25 * D), by analogy with the ICAO Annex 14 Vol II heliport FATO (1.5 D) and safety area (3 m or 0.25 D). area_per_pad_m2 = side^2.",
+  "area_per_pad_m2": 95.06
+ },
+ "urban_core": {
+  "centre_lat": -0.2203,
+  "centre_lon": -78.5125,
+  "centre_note": "Plaza Grande, historic centre of Quito",
+  "radius_km": 4.0,
+  "open_ground_factor": 0.5,
+  "note": "Optional rule: inside the radius the chance of open ground is multiplied by the factor and the landing-type distribution renormalised."
+ }
+}

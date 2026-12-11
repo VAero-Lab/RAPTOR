@@ -105,14 +105,13 @@ from .missions import (
 )
 from .mission_planner import MissionPlanner, MissionResult, LegResult
 from .mission_view import MissionPath, stitch_energy
-from .mission_view import MissionPath, stitch_energy
 from .airspace import (
     ZoneType, AirspaceZone, AirspaceManager,
     PermissionClass as _PermissionClass,
     CircularZone, PolygonalZone,
     ZoneViolation, AirspaceReport,
     DEFAULT_PERMISSION, DEFAULT_PERMIT_FAMILY,
-    build_airspace,
+    build_airspace, effective_airspace,
     load_airspace_from_file,
 )
 from .routed_path import RoutedPath
@@ -144,7 +143,7 @@ from .visualization import (
     plot_astar_vs_de, plot_all,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 __all__ = [
     "UAVConfig", "MissionConstraints",
     "DEMInterface", "find_dem",
@@ -186,13 +185,12 @@ __all__ = [
     "one_way", "out_and_back", "sample_collection", "supply_tour",
     "hub_and_spoke", "shuttle",
     "MissionPlanner", "MissionResult", "LegResult",
-    "MissionPlanner", "MissionResult", "LegResult",
     "MissionPath", "stitch_energy",
     "ZoneType", "AirspaceZone", "AirspaceManager",
     "DEFAULT_PERMISSION", "DEFAULT_PERMIT_FAMILY",
     "CircularZone", "PolygonalZone",
     "ZoneViolation", "AirspaceReport",
-    "build_airspace",
+    "build_airspace", "effective_airspace",
     "load_airspace_from_file",
     "Facility", "FlightScenario", "MissionLeg",
     "OptPriority", "MedicalUrgency",

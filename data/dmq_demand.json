@@ -1,0 +1,606 @@
+{
+ "schema_version": "1.0",
+ "description": "Demand zones for the Quito Metropolitan District: the 65 parishes (32 urban, 33 rural) with their 2022 census population and a reference point.",
+ "sources": {
+  "population": {
+   "urban": "https://gobiernoabierto.quito.gob.ec/wp-content/uploads/2024/08/pob_parroquia_urbana_dmq.pdf",
+   "rural": "https://gobiernoabierto.quito.gob.ec/wp-content/uploads/2024/08/pob_parroquia_rural_dmq.pdf",
+   "note": "Tables 2 and 3, Direccion Metropolitana de Gestion de la Informacion (2024), from INEC CPV 2022. Urban parish limits are referential (Ordenanza de Zonificacion 002).",
+   "retrieved_on": "2026-12-09"
+  },
+  "reference_points": {
+   "source": "OpenStreetMap Nominatim search, '<parish>, Quito, Pichincha, Ecuador'",
+   "retrieved_on": "2026-12-09",
+   "note": "One point per parish (the OSM place node or boundary centroid returned first). Used only to link each parish to facilities; parish areas are not modelled."
+  },
+  "rebuild": "python -m scripts.build_demand_zones"
+ },
+ "total_population": 2679722,
+ "zones": [
+  {
+   "id": "170101",
+   "name": "Belisario Quevedo",
+   "kind": "urban",
+   "population": 50253,
+   "lat": -0.185648,
+   "lon": -78.532327,
+   "osm_ref": "relation/89717"
+  },
+  {
+   "id": "170102",
+   "name": "Carcelen",
+   "kind": "urban",
+   "population": 67211,
+   "lat": -0.08951,
+   "lon": -78.47155,
+   "osm_ref": "relation/90084"
+  },
+  {
+   "id": "170103",
+   "name": "Centro Historico",
+   "kind": "urban",
+   "population": 29509,
+   "lat": -0.227447,
+   "lon": -78.514764,
+   "osm_ref": "relation/89703"
+  },
+  {
+   "id": "170104",
+   "name": "Cochapamba",
+   "kind": "urban",
+   "population": 64226,
+   "lat": -0.142006,
+   "lon": -78.521302,
+   "osm_ref": "relation/89989"
+  },
+  {
+   "id": "170105",
+   "name": "Comite Del Pueblo",
+   "kind": "urban",
+   "population": 53253,
+   "lat": -0.112068,
+   "lon": -78.468796,
+   "osm_ref": "relation/90081"
+  },
+  {
+   "id": "170106",
+   "name": "Cotocollao",
+   "kind": "urban",
+   "population": 28579,
+   "lat": -0.115964,
+   "lon": -78.500108,
+   "osm_ref": "relation/90065"
+  },
+  {
+   "id": "170107",
+   "name": "Chilibulo",
+   "kind": "urban",
+   "population": 46498,
+   "lat": -0.238065,
+   "lon": -78.544102,
+   "osm_ref": "relation/89199"
+  },
+  {
+   "id": "170108",
+   "name": "Chillogallo",
+   "kind": "urban",
+   "population": 68496,
+   "lat": -0.278201,
+   "lon": -78.571062,
+   "osm_ref": "relation/89097"
+  },
+  {
+   "id": "170109",
+   "name": "Chimbacalle",
+   "kind": "urban",
+   "population": 34380,
+   "lat": -0.243281,
+   "lon": -78.51225,
+   "osm_ref": "relation/89682"
+  },
+  {
+   "id": "170110",
+   "name": "El Condado",
+   "kind": "urban",
+   "population": 115961,
+   "lat": -0.103861,
+   "lon": -78.527486,
+   "osm_ref": "relation/90014"
+  },
+  {
+   "id": "170111",
+   "name": "Guamani",
+   "kind": "urban",
+   "population": 99998,
+   "lat": -0.334666,
+   "lon": -78.565749,
+   "osm_ref": "relation/89246"
+  },
+  {
+   "id": "170112",
+   "name": "Iñaquito",
+   "kind": "urban",
+   "population": 56184,
+   "lat": -0.182575,
+   "lon": -78.470562,
+   "osm_ref": "relation/12114828"
+  },
+  {
+   "id": "170113",
+   "name": "Itchimbia",
+   "kind": "urban",
+   "population": 32857,
+   "lat": -0.210924,
+   "lon": -78.471501,
+   "osm_ref": "relation/89788"
+  },
+  {
+   "id": "170114",
+   "name": "Jipijapa",
+   "kind": "urban",
+   "population": 37491,
+   "lat": -0.16172,
+   "lon": -78.470238,
+   "osm_ref": "relation/90044"
+  },
+  {
+   "id": "170115",
+   "name": "Kennedy",
+   "kind": "urban",
+   "population": 63009,
+   "lat": -0.140946,
+   "lon": -78.481364,
+   "osm_ref": "relation/90050"
+  },
+  {
+   "id": "170116",
+   "name": "La Argelia",
+   "kind": "urban",
+   "population": 61367,
+   "lat": -0.282205,
+   "lon": -78.521105,
+   "osm_ref": "relation/89488"
+  },
+  {
+   "id": "170117",
+   "name": "La Concepcion",
+   "kind": "urban",
+   "population": 30245,
+   "lat": -0.139598,
+   "lon": -78.497015,
+   "osm_ref": "relation/6135201"
+  },
+  {
+   "id": "170118",
+   "name": "La Ecuatoriana",
+   "kind": "urban",
+   "population": 75540,
+   "lat": -0.308594,
+   "lon": -78.583216,
+   "osm_ref": "relation/90095"
+  },
+  {
+   "id": "170119",
+   "name": "La Ferroviaria",
+   "kind": "urban",
+   "population": 62095,
+   "lat": -0.255578,
+   "lon": -78.510732,
+   "osm_ref": "relation/89515"
+  },
+  {
+   "id": "170120",
+   "name": "La Libertad",
+   "kind": "urban",
+   "population": 23224,
+   "lat": -0.222922,
+   "lon": -78.533164,
+   "osm_ref": "relation/89692"
+  },
+  {
+   "id": "170121",
+   "name": "La Magdalena",
+   "kind": "urban",
+   "population": 27092,
+   "lat": -0.243794,
+   "lon": -78.525933,
+   "osm_ref": "relation/89209"
+  },
+  {
+   "id": "170122",
+   "name": "La Mena",
+   "kind": "urban",
+   "population": 47441,
+   "lat": -0.259863,
+   "lon": -78.560898,
+   "osm_ref": "relation/89165"
+  },
+  {
+   "id": "170123",
+   "name": "Mariscal Sucre",
+   "kind": "urban",
+   "population": 15072,
+   "lat": -0.204593,
+   "lon": -78.488978,
+   "osm_ref": "relation/89816"
+  },
+  {
+   "id": "170124",
+   "name": "Ponceano",
+   "kind": "urban",
+   "population": 54478,
+   "lat": -0.108559,
+   "lon": -78.487738,
+   "osm_ref": "relation/90068"
+  },
+  {
+   "id": "170125",
+   "name": "Puengasi",
+   "kind": "urban",
+   "population": 68526,
+   "lat": -0.235475,
+   "lon": -78.480013,
+   "osm_ref": "relation/89519"
+  },
+  {
+   "id": "170126",
+   "name": "Quitumbe",
+   "kind": "urban",
+   "population": 108989,
+   "lat": -0.303464,
+   "lon": -78.53811,
+   "osm_ref": "relation/89212"
+  },
+  {
+   "id": "170127",
+   "name": "Rumipamba",
+   "kind": "urban",
+   "population": 32899,
+   "lat": -0.170328,
+   "lon": -78.516035,
+   "osm_ref": "relation/89754"
+  },
+  {
+   "id": "170128",
+   "name": "San Bartolo",
+   "kind": "urban",
+   "population": 58715,
+   "lat": -0.259889,
+   "lon": -78.534142,
+   "osm_ref": "relation/89196"
+  },
+  {
+   "id": "170129",
+   "name": "San Isidro Del Inca",
+   "kind": "urban",
+   "population": 49581,
+   "lat": -0.14057,
+   "lon": -78.460352,
+   "osm_ref": "relation/90083"
+  },
+  {
+   "id": "170130",
+   "name": "San Juan",
+   "kind": "urban",
+   "population": 47679,
+   "lat": -0.209903,
+   "lon": -78.525913,
+   "osm_ref": "relation/90094"
+  },
+  {
+   "id": "170131",
+   "name": "Solanda",
+   "kind": "urban",
+   "population": 72489,
+   "lat": -0.275049,
+   "lon": -78.541256,
+   "osm_ref": "relation/89179"
+  },
+  {
+   "id": "170132",
+   "name": "Turubamba",
+   "kind": "urban",
+   "population": 93027,
+   "lat": -0.336184,
+   "lon": -78.532375,
+   "osm_ref": "relation/89234"
+  },
+  {
+   "id": "170151",
+   "name": "Alangasi",
+   "kind": "rural",
+   "population": 34655,
+   "lat": -0.30088,
+   "lon": -78.433912,
+   "osm_ref": "relation/2673274"
+  },
+  {
+   "id": "170152",
+   "name": "Amaguaña",
+   "kind": "rural",
+   "population": 43235,
+   "lat": -0.376649,
+   "lon": -78.505638,
+   "osm_ref": "relation/8009658"
+  },
+  {
+   "id": "170153",
+   "name": "Atahualpa",
+   "kind": "rural",
+   "population": 1446,
+   "lat": 0.153498,
+   "lon": -78.348294,
+   "osm_ref": "relation/2673455"
+  },
+  {
+   "id": "170154",
+   "name": "Calacali",
+   "kind": "rural",
+   "population": 4964,
+   "lat": -0.000822,
+   "lon": -78.514378,
+   "osm_ref": "relation/2673480"
+  },
+  {
+   "id": "170155",
+   "name": "Calderon",
+   "kind": "rural",
+   "population": 250877,
+   "lat": -0.08051,
+   "lon": -78.416043,
+   "osm_ref": "relation/2673329"
+  },
+  {
+   "id": "170156",
+   "name": "Conocoto",
+   "kind": "rural",
+   "population": 127815,
+   "lat": -0.292032,
+   "lon": -78.477799,
+   "osm_ref": "relation/2673275"
+  },
+  {
+   "id": "170157",
+   "name": "Cumbaya",
+   "kind": "rural",
+   "population": 41819,
+   "lat": -0.201169,
+   "lon": -78.429365,
+   "osm_ref": "relation/2673307"
+  },
+  {
+   "id": "170158",
+   "name": "Chavezpamba",
+   "kind": "rural",
+   "population": 579,
+   "lat": 0.124294,
+   "lon": -78.402896,
+   "osm_ref": "relation/2673456"
+  },
+  {
+   "id": "170159",
+   "name": "Checa",
+   "kind": "rural",
+   "population": 11492,
+   "lat": -0.127588,
+   "lon": -78.312554,
+   "osm_ref": "node/249422527"
+  },
+  {
+   "id": "170160",
+   "name": "El Quinche",
+   "kind": "rural",
+   "population": 18485,
+   "lat": -0.110699,
+   "lon": -78.296782,
+   "osm_ref": "relation/2673416"
+  },
+  {
+   "id": "170161",
+   "name": "Gualea",
+   "kind": "rural",
+   "population": 1704,
+   "lat": 0.11262,
+   "lon": -78.749432,
+   "osm_ref": "relation/2673489"
+  },
+  {
+   "id": "170162",
+   "name": "Guangopolo",
+   "kind": "rural",
+   "population": 4336,
+   "lat": -0.258536,
+   "lon": -78.451666,
+   "osm_ref": "relation/2673303"
+  },
+  {
+   "id": "170163",
+   "name": "Guayllabamba",
+   "kind": "rural",
+   "population": 20584,
+   "lat": -0.058771,
+   "lon": -78.345504,
+   "osm_ref": "relation/2673363"
+  },
+  {
+   "id": "170164",
+   "name": "La Merced",
+   "kind": "rural",
+   "population": 11438,
+   "lat": -0.292611,
+   "lon": -78.4002,
+   "osm_ref": "relation/2673245"
+  },
+  {
+   "id": "170165",
+   "name": "Llano Chico",
+   "kind": "rural",
+   "population": 15113,
+   "lat": -0.127458,
+   "lon": -78.444232,
+   "osm_ref": "relation/2673318"
+  },
+  {
+   "id": "170166",
+   "name": "Lloa",
+   "kind": "rural",
+   "population": 1959,
+   "lat": -0.248128,
+   "lon": -78.583134,
+   "osm_ref": "relation/2673425"
+  },
+  {
+   "id": "170168",
+   "name": "Nanegal",
+   "kind": "rural",
+   "population": 2959,
+   "lat": 0.13725,
+   "lon": -78.675753,
+   "osm_ref": "relation/2673481"
+  },
+  {
+   "id": "170169",
+   "name": "Nanegalito",
+   "kind": "rural",
+   "population": 2776,
+   "lat": 0.063006,
+   "lon": -78.68144,
+   "osm_ref": "relation/2673482"
+  },
+  {
+   "id": "170170",
+   "name": "Nayon",
+   "kind": "rural",
+   "population": 22065,
+   "lat": -0.172625,
+   "lon": -78.431662,
+   "osm_ref": "relation/2673310"
+  },
+  {
+   "id": "170171",
+   "name": "Nono",
+   "kind": "rural",
+   "population": 2938,
+   "lat": -0.065439,
+   "lon": -78.576952,
+   "osm_ref": "relation/2673430"
+  },
+  {
+   "id": "170172",
+   "name": "Pacto",
+   "kind": "rural",
+   "population": 3898,
+   "lat": 0.141779,
+   "lon": -78.767505,
+   "osm_ref": "relation/2673490"
+  },
+  {
+   "id": "170174",
+   "name": "Perucho",
+   "kind": "rural",
+   "population": 704,
+   "lat": 0.10897,
+   "lon": -78.423888,
+   "osm_ref": "relation/2673457"
+  },
+  {
+   "id": "170175",
+   "name": "Pifo",
+   "kind": "rural",
+   "population": 23202,
+   "lat": -0.225889,
+   "lon": -78.338878,
+   "osm_ref": "relation/2673246"
+  },
+  {
+   "id": "170176",
+   "name": "Pintag",
+   "kind": "rural",
+   "population": 23240,
+   "lat": -0.371432,
+   "lon": -78.375364,
+   "osm_ref": "relation/2673247"
+  },
+  {
+   "id": "170177",
+   "name": "Pomasqui",
+   "kind": "rural",
+   "population": 36883,
+   "lat": -0.04779,
+   "lon": -78.460813,
+   "osm_ref": "relation/2673440"
+  },
+  {
+   "id": "170178",
+   "name": "Puellaro",
+   "kind": "rural",
+   "population": 5155,
+   "lat": 0.070533,
+   "lon": -78.385789,
+   "osm_ref": "relation/2673447"
+  },
+  {
+   "id": "170179",
+   "name": "Puembo",
+   "kind": "rural",
+   "population": 17780,
+   "lat": -0.177678,
+   "lon": -78.357972,
+   "osm_ref": "relation/2673409"
+  },
+  {
+   "id": "170180",
+   "name": "San Antonio",
+   "kind": "rural",
+   "population": 49984,
+   "lat": 0.045011,
+   "lon": -78.450435,
+   "osm_ref": "relation/2673446"
+  },
+  {
+   "id": "170181",
+   "name": "San Jose De Minas",
+   "kind": "rural",
+   "population": 5589,
+   "lat": 0.183097,
+   "lon": -78.432749,
+   "osm_ref": "relation/2673483"
+  },
+  {
+   "id": "170183",
+   "name": "Tababela",
+   "kind": "rural",
+   "population": 3851,
+   "lat": -0.184774,
+   "lon": -78.344679,
+   "osm_ref": "relation/2673411"
+  },
+  {
+   "id": "170184",
+   "name": "Tumbaco",
+   "kind": "rural",
+   "population": 79109,
+   "lat": -0.212255,
+   "lon": -78.404495,
+   "osm_ref": "relation/2673304"
+  },
+  {
+   "id": "170185",
+   "name": "Yaruqui",
+   "kind": "rural",
+   "population": 26564,
+   "lat": -0.163713,
+   "lon": -78.321777,
+   "osm_ref": "relation/2673412"
+  },
+  {
+   "id": "170186",
+   "name": "Zambiza",
+   "kind": "rural",
+   "population": 6160,
+   "lat": -0.143153,
+   "lon": -78.414186,
+   "osm_ref": "relation/2673315"
+  }
+ ]
+}

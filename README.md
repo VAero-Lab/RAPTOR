@@ -26,15 +26,30 @@ Optional, each enabling one capability and degrading cleanly when absent:
 | `tifffile` + `imagecodecs` | building DEMs from local GeoTIFF tiles (NASADEM tiles are LZW-compressed and need both) | use OpenTopoData or a prebuilt `.npz` |
 
 ```bash
-pip install -e '.[all]'    # everything
+pip install -e '.[all]'      # everything
+pip install -e '.[service]'  # the live emulation service (FastAPI, uvicorn, pydantic, websockets)
 ```
+
+The operations network (`raptor.network`) needs nothing beyond numpy and
+scipy: the location model uses scipy's HiGHS MILP solver and the simulator
+is a plain `heapq` event loop. The service extra is needed only for
+`raptor_service`, which never imports anything from Omniverse.
 
 ## Documentation
 
 | Document | What it covers |
 |---|---|
 | [`docs/CASES.md`](docs/CASES.md) | Every mission case, its settings, its results and the command that reproduces it |
-| [`docs/ROUND4.md`](docs/ROUND4.md) | What changed in the latest round of work, why, and what is still open |
+| [`docs/ROUND5.md`](docs/ROUND5.md) | The operations network (Product 4) and the live emulation service (Product 5): what was built, what the numbers say, what is still open |
+| [`docs/ROUND4.md`](docs/ROUND4.md) | The previous round: terrain, aircraft, battery, wind |
+| [`docs/api/README.md`](docs/api/README.md) | The service's HTTP and WebSocket API, with request and response examples and `openapi.json` |
+| [`docs/event_schema.md`](docs/event_schema.md) | The event log shared by the simulator, the service and the viewers (schema 1.1) |
+| [`docs/facility_research.md`](docs/facility_research.md) | What is known about each of the 41 facilities, what is synthetic, and the sources |
+| [`docs/emulation_research.md`](docs/emulation_research.md) | Sources and synthetic priors for the emulation inputs: separation, ground times, reliability, weather, catalogue |
+| [`viewer/README.md`](viewer/README.md) | The CesiumJS replay viewer and the live client |
+| [`showcase/index.html`](showcase/index.html) | Showcase pages for Products 4 and 5: interactive charts, tables and figures, offline (open the file) |
+| [`showcase/replay1.html`](showcase/replay1.html), [`replay2.html`](showcase/replay2.html) | 3D pages: the Product 4 network replay and the Product 5 recorded live sessions, over the terrain (served over HTTP; need `build_replay_assets`). The showcase numbers Products 4 and 5 as Product 1 and Product 2 |
+| `out/DATA.md` | Every stored result as CSV, with source hashes, for post-processing without reruns (written by `scripts.export_results_data`) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 
 ## What is computed and what is assumed
@@ -143,13 +158,49 @@ raptor/
 │   ├── astar_baseline.py             # A* grid benchmark
 │   ├── viz_corridor.py               # AGL corridor, permission and waiver maps
 │   ├── visualization.py              # Matplotlib publication figures
+│   └── network/                      # Operations network (Product 4), numpy + scipy only
+│       ├── geo.py                    # Local metric frame around Quito
+│       ├── facilities.py             # Facility records with provenance per attribute
+│       ├── synthetic.py              # Seeded draws of unknown facility attributes
+│       ├── demand.py                 # Order streams by type, urgency and hour
+│       ├── leg_table.py              # Precomputed base→facility legs (energy, time, geometry)
+│       ├── location.py               # MILP network design, p-median/p-center, Pareto front
+│       ├── simulation.py             # Discrete-event simulator (pads, chargers, weather)
+│       ├── dispatch.py               # Greedy and batching dispatchers
+│       ├── events.py                 # Event log (schema 1.1) with live listeners
+│       ├── kpis.py                   # Response times, on-time share, utilisation, CIs
+│       └── medical_scenarios.py      # Scenarios A–D
+├── raptor_service/                   # Live emulation service (Product 5), extra "service"
+│   ├── app.py                        # FastAPI app: REST + WebSocket /v1/events
+│   ├── engine.py                     # The simulator driven live: orders, clock, views
+│   ├── traffic.py                    # 4D reservations and deconfliction
+│   ├── jobs.py                       # Background route optimisation for new destinations
+│   ├── clock.py                      # As-fast-as-possible or scaled real-time clock
+│   ├── orders.py                     # Scenario order generation, arbitrary points
+│   ├── synthetic.py                  # Emulation inputs drawn from researched priors
+│   ├── schemas.py                    # Pydantic request/response models
+│   └── store.py                      # SQLite snapshot of a run
+├── viewer/                           # CesiumJS: index.html (replay), live.html (live client)
+├── showcase/                         # Static showcase pages (index, product4, product5)
+│                                     #   and 3D pages (replay4, replay5; data in showcase/replay/)
 ├── scripts/                          # Runner scripts
 │   ├── build_dem.py                  # Build terrain from tiles or the network
 │   ├── check_feasibility.py          # Corridor triage — run this first
 │   ├── make_figures.py               # All figures
 │   ├── run_studies.py                # The five scenario studies
 │   ├── build_vehicles.py             # Aircraft from published manufacturer data
-│   └── import_zones_ecuador.py       # Import published DGAC/MAATE zones
+│   ├── import_zones_ecuador.py       # Import published DGAC/MAATE zones
+│   ├── build_leg_table.py            # Optimise every base→facility leg (parallel, cached)
+│   ├── run_network_scenarios.py      # Network design + scenarios A–D
+│   ├── make_network_figures.py       # Figures N1–N5, O1–O6, X1–X2
+│   ├── export_viewer_bundle.py       # Precomputed runs for the replay viewer
+│   ├── run_service.py                # Start the live service (raptor-service)
+│   ├── run_emulation_validation.py   # Product 5 validation, tables and figures E1–E6
+│   ├── export_results_data.py        # Stored results -> tidy CSV + out/DATA.md
+│   ├── build_showcase.py             # Stored results -> showcase/ pages
+│   ├── record_sessions.py            # Record scripted service sessions for replay
+│   ├── build_replay_assets.py        # Basemap, zones, sessions -> showcase/replay/
+│   └── publish_showcase.py           # Deployable copy of showcase/ for GitHub Pages
 └── examples/                         # Demo scripts
     ├── demo_path_planning.py         # Basic pipeline
     ├── demo_energy_analysis.py       # Energy model
@@ -599,6 +650,39 @@ here; extend the tour and it decides whether the mission exists at all.
 python -m scripts.run_studies              # all five studies
 ```
 
+## Operations network and live service
+
+`raptor.network` turns the single-route planner into a network: a table
+of optimised base→facility legs, a MILP that picks bases and fleet, and
+a discrete-event simulator for a day of medical orders. `raptor_service`
+runs that simulator live behind an HTTP/WebSocket API, with 4D traffic
+deconfliction. Both are documented in [`docs/ROUND5.md`](docs/ROUND5.md).
+
+On the DMQ network (VA23, 41 facilities, 150 m relaxed ceiling, 323
+orders/day; facility attributes, costs and demand are partly synthetic):
+
+| Result | Value |
+|---|---|
+| Legs flyable at 2.5 kg | 1,703 of 1,980 |
+| Bases opened (min cost) | CAM, Calderón, Pablo Arturo Suárez, San Bartolo |
+| Fleet sized by simulation | 13 aircraft, targets met (emergency p95 ≤ 30 min, urgent ≤ 60 min, on time ≥ 95 %) |
+| Robust core across 20 attribute draws | San Bartolo (18/20), Pablo Arturo Suárez (17/20) |
+| Routine day, batching vs greedy | 118 vs 211 Wh per delivery; routine p95 64 vs 156 min |
+| Rural emergencies (scenario B) | emergency p95 21.7 min |
+| Service order intake | p95 under 2 ms over HTTP |
+
+**"Flyable" does not mean "within the ceiling".** A leg is flyable when
+it is safe, legal and within battery and time. Its excess over 122 m AGL
+is reported separately as a height waiver. Under the enforced 122 m
+table, 58 of 354 flyable hub legs still go above 122 m somewhere.
+Relaxing the ceiling to 200 m raises the share flyable within its own
+ceiling from 71 % to 93 %. Energy on the common legs drops by only 4 %.
+
+```bash
+pip install -e '.[service]'
+python -m scripts.run_service --speed 60 --start   # http://localhost:8765/viewer/live.html
+```
+
 ## Using Your Own Data
 
 The framework is region-agnostic. To apply it to a different area:
@@ -662,6 +746,34 @@ python -m examples.demo_vehicle --provenance va23      # where each number came 
 python -m examples.demo_energy_analysis                # where the energy goes
 python -m examples.demo_path_planning --plot
 python -m examples.demo_optimization --plot --maxiter 100
+
+# Operations network (Product 4)
+python -m scripts.build_leg_table --ceiling 150 --workers 24   # hours; cached per pair
+python -m scripts.run_network_scenarios                        # design + scenarios A–D
+python -m scripts.make_network_figures                         # out/network/figures
+python -m scripts.export_viewer_bundle                         # viewer/data/
+python -m http.server 8000 -d viewer                           # replay at localhost:8000
+# --estimated on the first two runs the pipeline on straight-line legs in minutes
+
+# Live emulation service (Product 5), needs the "service" extra
+python -m scripts.run_service --speed 60 --start              # nominal day, 1 h per minute
+python -m scripts.run_service --scenario docs/api/examples/scenario_request.json
+#   then open http://localhost:8765/viewer/live.html  (API docs at /docs);
+#   the live page also has scenario presets (nominal, peak, congestion, failure, wind)
+python -m scripts.run_service --export-docs                    # docs/api/openapi.json + examples
+python -m scripts.run_emulation_validation --workers 24        # out/emulation/
+python -m scripts.run_emulation_validation --figures-only       # figures from stored results
+
+# Post-processing and showcase, from stored results only (no reruns)
+python -m scripts.export_results_data       # out/*/data/*.csv, out/network/tables.md, out/DATA.md
+python -m scripts.build_showcase            # showcase/index.html, product1.html, product2.html
+
+# 3D pages (showcase/replay1.html, replay2.html)
+python -m scripts.export_viewer_bundle      # Product 4 runs (viewer/data/)
+python -m scripts.record_sessions           # Product 5 sessions -> out/emulation/sessions/ (~10 min)
+python -m scripts.build_replay_assets       # basemap, zones, sessions -> showcase/replay/
+python -m scripts.publish_showcase --noindex   # static copy for GitHub Pages -> out/site/
+python -m http.server 8000 -d showcase      # then open localhost:8000/replay2.html
 ```
 
 ## License

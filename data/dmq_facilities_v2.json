@@ -1,0 +1,1751 @@
+{
+ "schema_version": "2.0",
+ "description": "DMQ health facilities, schema v2 with per-field provenance (ROUND5 §3). Gaps (null) are filled per realization in dmq_facilities_synthetic.json.",
+ "dem": "NASADEM v001 bare-earth, 1 arc-second (~30 m), void-free; 1856x1634 at ~30 m; void-free",
+ "facilities": [
+  {
+   "id": "h-enrique-garces",
+   "name": "H. Enrique Garcés",
+   "lat": -0.24444,
+   "lon": -78.54119,
+   "ground_elev": 2907.5,
+   "ownership": "public",
+   "legacy_type": "Hospital General",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": true,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_ENRIQUE_GARCES (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-enrique-garces-de-quito-cuenta-con-nuevas-areas-repotenciadas-en-el-area-de-laboratorio-clinico/",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP names it Hospital General Enrique Garcés."
+    },
+    "has_clinical_lab": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-enrique-garces-de-quito-cuenta-con-nuevas-areas-repotenciadas-en-el-area-de-laboratorio-clinico/",
+     "retrieved_on": "2026-12-09",
+     "note": "Refurbished clinical laboratory (MSP, 2023)."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-enrique-garces-de-quito-cuenta-con-nuevas-areas-repotenciadas-en-el-area-de-laboratorio-clinico/",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-pablo-arturo-suarez",
+   "name": "H. Pablo Arturo Suárez",
+   "lat": -0.12781,
+   "lon": -78.49734,
+   "ground_elev": 2831.3,
+   "ownership": "public",
+   "legacy_type": "Hospital General",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": 270,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_PABLO_ARTURO_SUAREZ (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-pablo-arturo-suarez-hpas/",
+     "retrieved_on": "2026-12-09"
+    },
+    "beds": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-pablo-arturo-suarez-hpas/",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP fact sheet: 270 beds endowed, 241 available. El Telégrafo (undated) reports 216."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-general-pablo-arturo-suarez-hpas/",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-docente-calderon",
+   "name": "H. Docente Calderón",
+   "lat": -0.09251,
+   "lon": -78.43681,
+   "ground_elev": 2705.0,
+   "ownership": "public",
+   "legacy_type": "Hospital General",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": 152,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": true,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_DOCENTE_CALDERON (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34851",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP: Hospital General Docente de Calderón."
+    },
+    "beds": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34851",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP profile: 152 endowed, 157 functioning; another MSP summary gives 156 inpatient beds."
+    },
+    "has_emergency": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/el-hospital-general-docente-de-calderon-fortalece-el-triaje-deemergencias/",
+     "retrieved_on": "2026-12-09",
+     "note": "Emergency department with triage (MSP)."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34851",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-eugenio-espejo",
+   "name": "H. Eugenio Espejo",
+   "lat": -0.21531,
+   "lon": -78.49848,
+   "ground_elev": 2835.1,
+   "ownership": "public",
+   "legacy_type": "Hospital Especialidades",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_especialidades",
+   "care_level": 3,
+   "operating_hours": null,
+   "beds": 426,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_EUGENIO_ESPEJO (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-de-especialidades-eugenio-espejo/",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP facility page; Primicias describes it as a third-level, highly specialised hospital."
+    },
+    "beds": {
+     "origin": "researched",
+     "source_url": "https://www.primicias.ec/sociedad/personal-hospital-eugenio-espejo-quito-medicos-especialistas-134210/",
+     "retrieved_on": "2026-12-09",
+     "note": "426 beds per MSP as cited by Primicias. Disagreement: El Comercio reports an expansion to 502 censable beds (https://www.elcomercio.com/actualidad/ecuador/hospital-eugenio-espejo-amplia-su-capacidad-con-nuevas-camas-quito/); an older MSP page lists 416 inpatient beds. The MSP-cited figure is kept."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/hospital-de-especialidades-eugenio-espejo/",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-carlos-andrade-marin-iess",
+   "name": "H. Carlos Andrade Marín (IESS)",
+   "lat": -0.2053,
+   "lon": -78.5047,
+   "ground_elev": 2827.9,
+   "ownership": "public",
+   "legacy_type": "Hospital IESS",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_especialidades",
+   "care_level": 3,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.primicias.ec/sociedad/hospital-iess-carlos-andrade-marin-quito-medicos-especialistas-134705/",
+     "retrieved_on": "2026-12-09",
+     "note": "Third-level, highly specialised hospital; IESS coverage documents list it as a high-complexity unit with national coverage."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.primicias.ec/sociedad/hospital-iess-carlos-andrade-marin-quito-medicos-especialistas-134705/",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "iess-sur",
+   "name": "IESS Sur",
+   "lat": -0.2578,
+   "lon": -78.5253,
+   "ground_elev": 2814.8,
+   "ownership": "public",
+   "legacy_type": "Hospital IESS",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital IESS' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-militar",
+   "name": "H. Militar",
+   "lat": -0.213,
+   "lon": -78.4934,
+   "ground_elev": 2829.2,
+   "ownership": "public",
+   "legacy_type": "Hospital Militar",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Militar' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-policia-nacional",
+   "name": "H. Policía Nacional",
+   "lat": -0.1824,
+   "lon": -78.5046,
+   "ground_elev": 2941.6,
+   "ownership": "public",
+   "legacy_type": "Hospital Policía",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Policía' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-san-bartolo",
+   "name": "H. San Bartolo",
+   "lat": -0.2687,
+   "lon": -78.5287,
+   "ground_elev": 2857.1,
+   "ownership": "public",
+   "legacy_type": "Hospital Especialidades",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_especialidades",
+   "care_level": 3,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://dspace.ups.edu.ec/bitstream/123456789/7596/1/UPS-ST000570.pdf",
+     "retrieved_on": "2026-12-09",
+     "note": "University thesis names it Hospital de Especialidades San Bartolo; lower trust than an MSP page, consistent with the legacy type."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://dspace.ups.edu.ec/bitstream/123456789/7596/1/UPS-ST000570.pdf",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-nanegalito",
+   "name": "CS Nanegalito",
+   "lat": 0.06301,
+   "lon": -78.68144,
+   "ground_elev": 1586.4,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Pacto",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_NANEGALITO (OSM-corrected, Aug 2026); ground elevation from the planning DEM",
+    "The legacy catalogue lists 'H. Nanegalito' as Hospital Básico; the MSP Zone 9 list has the establishment as 'C.S PACTO /NANEGALITO', a health centre. The paper's corrected coordinates (CS Nanegalito) are used and the hospital entry merged into it. Letter (A/B/C) not found: named default tipo A."
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "solca-oncologico",
+   "name": "SOLCA (Oncológico)",
+   "lat": -0.1371,
+   "lon": -78.4694,
+   "ground_elev": 2885.3,
+   "ownership": "public",
+   "legacy_type": "Hospital Especialidades",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_especialidades",
+   "care_level": 3,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "from the catalogue type 'Hospital Especialidades'"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-san-juan-de-dios-valles",
+   "name": "H. San Juan de Dios (Valles)",
+   "lat": -0.297,
+   "lon": -78.4445,
+   "ground_elev": 2483.3,
+   "ownership": "public",
+   "legacy_type": "Hospital Especializado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_especializado",
+   "care_level": 3,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "from the catalogue type 'Hospital Especializado'"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-guamani-tipo-c",
+   "name": "CS Guamaní (Tipo C)",
+   "lat": -0.3242,
+   "lon": -78.5493,
+   "ground_elev": 3005.1,
+   "ownership": "public",
+   "legacy_type": "Centro Tipo C",
+   "in_dem": true,
+   "parish": "Guamaní",
+   "typology": "centro_salud_c",
+   "care_level": 1,
+   "operating_hours": "24h",
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34805",
+     "retrieved_on": "2026-12-09"
+    },
+    "operating_hours": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34805",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP page: Monday to Sunday, 24 hours. A 2022 vaccination list shows 08:00-16:00, which is the vaccination schedule."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=34805",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-no1-centro-historico",
+   "name": "CS Nº1 Centro Histórico",
+   "lat": -0.2231,
+   "lon": -78.5145,
+   "ground_elev": 2832.9,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Centro Histórico",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-no2",
+   "name": "CS Nº2",
+   "lat": -0.1897,
+   "lon": -78.5072,
+   "ground_elev": 2879.9,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-no3-itchimbia",
+   "name": "CS Nº3 Itchimbía",
+   "lat": -0.2244,
+   "lon": -78.5054,
+   "ground_elev": 2822.6,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-la-vicentina",
+   "name": "CS La Vicentina",
+   "lat": -0.2179,
+   "lon": -78.4848,
+   "ground_elev": 2747.2,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Itchimbía",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-chimbacalle",
+   "name": "CS Chimbacalle",
+   "lat": -0.2447,
+   "lon": -78.5137,
+   "ground_elev": 2844.5,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Chimbacalle",
+   "typology": "centro_salud_c",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/chimbacalle/",
+     "retrieved_on": "2026-12-09",
+     "note": "MSP: Centro de Salud Tipo C Chimbacalle. Hours conflict (\"Monday to Friday, 24 hours\" vs 08:00-17:00 in a 2022 MSP list) and are left to the generator."
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/chimbacalle/",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-lucha-de-los-pobres",
+   "name": "CS Lucha de los Pobres",
+   "lat": -0.2855,
+   "lon": -78.5331,
+   "ground_elev": 2909.3,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "La Argelia",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "scs-magdalena",
+   "name": "SCS Magdalena",
+   "lat": -0.239,
+   "lon": -78.5292,
+   "ground_elev": 2844.2,
+   "ownership": "public",
+   "legacy_type": "Subcentro",
+   "in_dem": true,
+   "parish": "La Magdalena",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Subcentro' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "scs-no4-napo",
+   "name": "SCS Nº4 (Napo)",
+   "lat": -0.2439,
+   "lon": -78.5131,
+   "ground_elev": 2846.5,
+   "ownership": "public",
+   "legacy_type": "Subcentro",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Subcentro' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "scs-quito-sur",
+   "name": "SCS Quito Sur",
+   "lat": -0.2598,
+   "lon": -78.5323,
+   "ground_elev": 2838.8,
+   "ownership": "public",
+   "legacy_type": "Subcentro",
+   "in_dem": true,
+   "parish": "La Magdalena",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Subcentro' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-chillogallo",
+   "name": "CS Chillogallo",
+   "lat": -0.2762,
+   "lon": -78.5532,
+   "ground_elev": 2890.5,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Chillogallo",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-san-luis-chillogallo",
+   "name": "CS San Luis Chillogallo",
+   "lat": -0.2752,
+   "lon": -78.5669,
+   "ground_elev": 2967.6,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Chillogallo",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-msp-cotocollao",
+   "name": "CS MSP Cotocollao",
+   "lat": -0.1053,
+   "lon": -78.4963,
+   "ground_elev": 2732.3,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Cotocollao",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "ums-centro",
+   "name": "UMS Centro",
+   "lat": -0.2204,
+   "lon": -78.518,
+   "ground_elev": 2860.0,
+   "ownership": "public",
+   "legacy_type": "Unidad Metropolitana",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_b",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Unidad Metropolitana' is ambiguous; named default Centro de salud tipo B (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-calacali",
+   "name": "CS Calacalí",
+   "lat": -0.00082,
+   "lon": -78.51438,
+   "ground_elev": 2819.9,
+   "ownership": "public",
+   "legacy_type": "Centro Rural",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_CALACALI (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Rural' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-nanegal",
+   "name": "CS Nanegal",
+   "lat": 0.1386,
+   "lon": -78.6763,
+   "ground_elev": null,
+   "ownership": "public",
+   "legacy_type": "Centro Rural",
+   "in_dem": false,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM",
+    "outside the planning DEM: listed for completeness, excluded from every network run"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Rural' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-lloa",
+   "name": "CS Lloa",
+   "lat": -0.24813,
+   "lon": -78.58313,
+   "ground_elev": 3064.7,
+   "ownership": "public",
+   "legacy_type": "Centro Rural",
+   "in_dem": true,
+   "parish": "Lloa",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_LLOA (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Rural' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-pintag",
+   "name": "CS Pintag",
+   "lat": -0.37143,
+   "lon": -78.37536,
+   "ground_elev": 2865.9,
+   "ownership": "public",
+   "legacy_type": "Centro Rural",
+   "in_dem": true,
+   "parish": "Píntag",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_PINTAG (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Rural' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-tumbaco",
+   "name": "CS Tumbaco",
+   "lat": -0.2158,
+   "lon": -78.4085,
+   "ground_elev": 2333.8,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Tumbaco",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "scs-pifo",
+   "name": "SCS Pifo",
+   "lat": -0.2247,
+   "lon": -78.3371,
+   "ground_elev": 2596.9,
+   "ownership": "public",
+   "legacy_type": "Subcentro Rural",
+   "in_dem": true,
+   "parish": "Pifo",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Subcentro Rural' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-metropolitano",
+   "name": "H. Metropolitano",
+   "lat": -0.18459,
+   "lon": -78.50356,
+   "ground_elev": 2926.6,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_METROPOLITANO (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-de-los-valles",
+   "name": "H. de los Valles",
+   "lat": -0.2082,
+   "lon": -78.4248,
+   "ground_elev": 2298.5,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": 79,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "beds": {
+     "origin": "researched",
+     "source_url": "https://repositorio.usfq.edu.ec/jspui/bitstream/23000/997/3/95141%20%28Tesis%29.pdf",
+     "retrieved_on": "2026-12-09",
+     "note": "USFQ thesis (undated): 79 inpatient beds plus 9 ICU/neonatal ICU. May be out of date."
+    },
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-vozandes",
+   "name": "H. Vozandes",
+   "lat": -0.1728,
+   "lon": -78.48941,
+   "ground_elev": 2802.6,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.HOSPITAL_VOZANDES (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-americano",
+   "name": "H. Americano",
+   "lat": -0.1867,
+   "lon": -78.4947,
+   "ground_elev": 2829.5,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-capital",
+   "name": "H. Capital",
+   "lat": -0.1613,
+   "lon": -78.4761,
+   "ground_elev": 2797.6,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "h-adventista",
+   "name": "H. Adventista",
+   "lat": -0.1915,
+   "lon": -78.493,
+   "ground_elev": 2796.8,
+   "ownership": "private",
+   "legacy_type": "Hospital Privado",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_general",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Hospital Privado' is ambiguous; named default Hospital general (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "clinica-el-batan",
+   "name": "Clínica El Batán",
+   "lat": -0.1654,
+   "lon": -78.4756,
+   "ground_elev": 2787.5,
+   "ownership": "private",
+   "legacy_type": "Clínica Privada",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_basico",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Clínica Privada' is ambiguous; named default Hospital básico (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "clinica-maria-auxiliadora",
+   "name": "Clínica María Auxiliadora",
+   "lat": -0.135,
+   "lon": -78.4933,
+   "ground_elev": 2823.9,
+   "ownership": "private",
+   "legacy_type": "Clínica Privada",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_basico",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Clínica Privada' is ambiguous; named default Hospital básico (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "clinica-ntra-sra-guadalupe",
+   "name": "Clínica Ntra Sra Guadalupe",
+   "lat": -0.1946,
+   "lon": -78.4947,
+   "ground_elev": 2801.9,
+   "ownership": "private",
+   "legacy_type": "Clínica Privada",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_basico",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: data/dmq_facilities.json; ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Clínica Privada' is ambiguous; named default Hospital básico (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "clinica-pasteur",
+   "name": "Clínica Pasteur",
+   "lat": -0.19384,
+   "lon": -78.49099,
+   "ground_elev": 2788.9,
+   "ownership": "private",
+   "legacy_type": "Clínica Privada",
+   "in_dem": true,
+   "parish": "",
+   "typology": "hospital_basico",
+   "care_level": 2,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CLINICA_PASTEUR (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Clínica Privada' is ambiguous; named default Hospital básico (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-amaguana",
+   "name": "CS Amaguaña",
+   "lat": -0.37665,
+   "lon": -78.50564,
+   "ground_elev": 2605.2,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Amaguaña",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_AMAGUANIA (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-conocoto",
+   "name": "CS Conocoto",
+   "lat": -0.29203,
+   "lon": -78.4778,
+   "ground_elev": 2538.8,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Conocoto",
+   "typology": "centro_salud_c",
+   "care_level": 1,
+   "operating_hours": "24h",
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": true,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_CONOCOTO (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=14694",
+     "retrieved_on": "2026-12-09",
+     "note": "Inferred: the MSP announces 24 h emergency and maternity services, which is the tipo C service profile; the page does not print the letter."
+    },
+    "has_emergency": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=14694",
+     "retrieved_on": "2026-12-09"
+    },
+    "operating_hours": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=14694",
+     "retrieved_on": "2026-12-09"
+    },
+    "care_level": {
+     "origin": "researched",
+     "source_url": "https://www.salud.gob.ec/?p=14694",
+     "retrieved_on": "2026-12-09",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-guangopolo",
+   "name": "CS Guangopolo",
+   "lat": -0.25712,
+   "lon": -78.45091,
+   "ground_elev": 2465.5,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "Guangopolo",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_GUANGOPOLO (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  },
+  {
+   "id": "cs-nono",
+   "name": "CS Nono",
+   "lat": -0.06544,
+   "lon": -78.57695,
+   "ground_elev": 2732.6,
+   "ownership": "public",
+   "legacy_type": "Centro Salud",
+   "in_dem": true,
+   "parish": "",
+   "typology": "centro_salud_a",
+   "care_level": 1,
+   "operating_hours": null,
+   "beds": null,
+   "has_pharmacy": null,
+   "has_clinical_lab": null,
+   "has_blood_bank": null,
+   "has_emergency": null,
+   "landing_area": null,
+   "landing_area_m2": null,
+   "n_pads": null,
+   "can_host_base": null,
+   "notes": [
+    "coordinates: raptor.scenarios.CS_NONO (OSM-corrected, Aug 2026); ground elevation from the planning DEM"
+   ],
+   "provenance": {
+    "typology": {
+     "origin": "default",
+     "note": "FLAG: 'Centro Salud' is ambiguous; named default Centro de salud tipo A (ROUND5 §12)"
+    },
+    "care_level": {
+     "origin": "default",
+     "note": "derived from typology"
+    }
+   }
+  }
+ ]
+}

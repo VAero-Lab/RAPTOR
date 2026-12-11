@@ -607,6 +607,24 @@ class AirspaceManager:
         self.zones = zones or []
         self.dem = dem
 
+    def with_agl_ceiling(self, ceiling_m: float) -> "AirspaceManager":
+        """
+        A copy whose AGL ceiling zones cap at ``ceiling_m`` instead.
+
+        Only zones of a ceiling type that are relative to the ground
+        (``is_agl``) change; every other zone, and prohibited airspace in
+        particular, is shared unchanged. This is how the AGL-ceiling
+        switch (``MissionConstraints.enforce_agl_ceiling``) reaches the
+        airspace model.
+        """
+        import dataclasses
+        zones = [
+            dataclasses.replace(z, altitude_ceiling_m=float(ceiling_m))
+            if (z.is_ceiling_zone and z.is_agl) else z
+            for z in self.zones
+        ]
+        return AirspaceManager(zones, dem=self.dem)
+
     def add_zone(self, zone: AirspaceZone):
         """Add a zone to the manager."""
         self.zones.append(zone)
@@ -839,6 +857,21 @@ class AirspaceManager:
 # ═══════════════════════════════════════════════════════════════════════════
 # GENERIC AIRSPACE LOADER — Load zones from JSON data file
 # ═══════════════════════════════════════════════════════════════════════════
+
+def effective_airspace(airspace, constraints):
+    """
+    The airspace a planner should check against under ``constraints``.
+
+    Unchanged while the AGL ceiling is enforced; with it relaxed, the AGL
+    ceiling zones are raised to the operating ceiling so they do not
+    reinstate the limit the switch removed. ``None`` passes through.
+    """
+    if airspace is None or constraints is None:
+        return airspace
+    if getattr(constraints, "agl_enforced", True):
+        return airspace
+    return airspace.with_agl_ceiling(constraints.max_agl)
+
 
 def load_airspace_from_file(filepath: str, dem=None) -> AirspaceManager:
     """

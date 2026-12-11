@@ -1,0 +1,68 @@
+[
+ {
+  "event_schema_version": "1.1",
+  "wall": 1765300000.0,
+  "event": {
+   "t": 36000.0,
+   "type": "order_created",
+   "order_id": "m00001",
+   "facility_id": "cs-nanegalito",
+   "payload_kg": 1.5,
+   "data": {
+    "order_type": "emergency_kit",
+    "urgency": "emergency",
+    "pickup_id": "h-pablo-arturo-suarez",
+    "dropoff_id": "cs-nanegalito",
+    "deadline_s": 37800.0
+   }
+  }
+ },
+ {
+  "event_schema_version": "1.1",
+  "wall": 1765300001.0,
+  "event": {
+   "t": 36000.0,
+   "type": "order_queued",
+   "order_id": "m00001",
+   "data": {
+    "reason": "no aircraft free"
+   }
+  }
+ },
+ {
+  "event_schema_version": "1.1",
+  "wall": 1765300002.0,
+  "event": {
+   "t": 36142.892,
+   "type": "order_assigned",
+   "order_id": "m00001",
+   "aircraft_id": "h-san-bartolo#5",
+   "base_id": "h-san-bartolo",
+   "data": {
+    "eta_s": 38538.3,
+    "n_stops": 2,
+    "tour": [
+     "h-pablo-arturo-suarez",
+     "cs-nanegalito"
+    ]
+   }
+  }
+ },
+ {
+  "event_schema_version": "1.1",
+  "wall": 1765300003.0,
+  "event": {
+   "t": 36202.892,
+   "type": "assignment_updated",
+   "order_id": "m00001",
+   "aircraft_id": "h-san-bartolo#5",
+   "base_id": "h-san-bartolo",
+   "data": {
+    "reason": "traffic_hold",
+    "delay_s": 344.1,
+    "eta_delivery": 38792.4,
+    "source": "cache"
+   }
+  }
+ }
+]

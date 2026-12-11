@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPTOR · Showcase</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/p1.js"></script>
+<script src="data/p2.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/common.js"></script>
+<style>
+  .product { display: block; text-decoration: none; color: inherit; }
+  .product .card { height: 100%; }
+  .product h2 { margin: 0 0 6px; font-size: 20px; }
+  .product:hover .card { border-color: var(--accent); }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .flow .card h3 { margin: 0 0 4px; font-size: 14px; }
+  .flow .card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>RAPTOR · from optimal routes to a medical drone network</h1>
+  <p class="lede">RAPTOR plans energy-optimal, regulation-aware flights over Quito's terrain. Two
+    upgrades build on it: an <strong>operations network</strong> that decides where bases go and
+    how a day of deliveries unfolds, and a <strong>live emulation service</strong> that runs that
+    network in real time behind an API. Both pages below are self-contained and work offline.</p>
+</header>
+<main>
+  <section>
+    <div class="grid2">
+      <a class="product" href="product1.html"><div class="card">
+        <span class="pill">Product 1</span>
+        <h2>Operations network</h2>
+        <p class="chart-sub">Leg table over real terrain and airspace, MILP network design, fleet
+          sizing by simulation, four medical scenarios, sensitivity, 3-D replay.</p>
+        <div class="tiles" id="t4"></div>
+      </div></a>
+      <a class="product" href="product2.html"><div class="card">
+        <span class="pill">Product 2</span>
+        <h2>Live emulation service</h2>
+        <p class="chart-sub">FastAPI service, WebSocket events, scaled real-time clock, 4D
+          deconfliction, background optimisation of new legs, live CesiumJS client.</p>
+        <div class="tiles" id="t5"></div>
+      </div></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>See them fly</h2>
+    <p class="lead">Both products in 3D over the district's terrain, in the browser.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Product 1 · network replay</h3>
+        <p class="chart-sub">Simulated days of deliveries for four medical scenarios. Change the network, demand,
+          fleet and AGL ceiling and watch the result.</p>
+        <p><a class="cta" href="replay1.html">Open the replay</a></p>
+      </div>
+      <div class="card">
+        <h3>Product 2 · recorded live sessions</h3>
+        <p class="chart-sub">The live service recorded in five sessions: nominal day, demand peak, shared airspace with
+          4D reservations, aircraft failures, orders to unmapped points.</p>
+        <p><a class="cta" href="replay2.html">Open the sessions</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How the pieces connect</h2>
+    <p class="lead">One leg table and one simulator serve both products. Product 1 runs them in batch
+      to design the network; Product 2 runs the same code live, adds traffic management, and grows
+      the leg table as new destinations arrive.</p>
+    <div class="flow">
+      <div class="card"><h3>RAPTOR planner</h3><p>Optimises one leg over the DEM, airspace zones and the AGL corridor.</p></div>
+      <div class="card"><h3>Leg table</h3><p>Every base→facility leg: energy, time, waiver, 4D geometry. Cached per pair.</p></div>
+      <div class="card"><h3>Location model</h3><p>Bases, assignments and fleet (MILP on HiGHS), robust across synthetic draws.</p></div>
+      <div class="card"><h3>Simulator</h3><p>Orders, dispatch, pads, chargers, weather, failures; event log schema 1.1.</p></div>
+      <div class="card"><h3>Service</h3><p>Live clock, REST + WebSocket, 4D reservations, background jobs.</p></div>
+      <div class="card"><h3>Viewers</h3><p>CesiumJS replay (Product 1), recorded sessions and live client (Product 2).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shared resources</h2>
+    <div class="launch">
+      <div class="card"><h3>Event schema</h3><p>The log both products write and both viewers read.</p><a href="../docs/event_schema.md">docs/event_schema.md</a></div>
+      <div class="card"><h3>Round 5 report</h3><p>What was built, what was found and fixed, what is open.</p><a href="../docs/ROUND5.md">docs/ROUND5.md</a></div>
+      <div class="card"><h3>Stored results</h3><p>Every CSV, with source hashes, for post-processing without reruns.</p><a href="../out/DATA.md">out/DATA.md</a></div>
+    </div>
+  </section>
+  <p class="caveat" id="stamp"></p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const P1 = window.P1, P2 = window.P2, RC = window.RC;
+  if (P1) {
+    const sized = P1.design.bases.reduce((a, b) => a + (b.sized || 0), 0);
+    RC.tiles(document.getElementById("t4"), [
+      { value: `${P1.legs.flyable.toLocaleString()}`, label: `of ${P1.legs.pairs.toLocaleString()} legs flyable` },
+      { value: `${P1.design.bases.length} bases · ${sized}`, label: "aircraft, all targets met" },
+    ]);
+  }
+  if (P2 && P2.nominal) {
+    RC.tiles(document.getElementById("t5"), [
+      { value: `${P2.nominal.http.p95.toFixed(1)} ms`, label: "order intake, HTTP p95" },
+      { value: P2.crosscheck ? `${P2.crosscheck.identical}/${P2.crosscheck.reps}` : "–", label: "identical to Product 1 (traffic off)" },
+    ]);
+  }
+  document.getElementById("stamp").textContent =
+    `Built ${P1 ? P1.built : "?"} by python -m scripts.build_showcase from stored results.`;
+});
+</script>
+</body>
+</html>

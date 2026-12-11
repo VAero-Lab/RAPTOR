@@ -1,0 +1,121 @@
+{
+ "schema_version": "1.0",
+ "t": 37800.0,
+ "kpis": {
+  "by_urgency": {
+   "emergency": {
+    "created": 2,
+    "delivered": 1,
+    "failed": 0,
+    "late": 0,
+    "response_mean_min": 13.867576903731242,
+    "response_p50_min": 13.867576903731242,
+    "response_p95_min": 13.867576903731242,
+    "response_max_min": 13.867576903731242,
+    "on_time_share": 0.5
+   },
+   "urgent": {
+    "created": 24,
+    "delivered": 20,
+    "failed": 0,
+    "late": 0,
+    "response_mean_min": 21.337940235248027,
+    "response_p50_min": 19.127381775645063,
+    "response_p95_min": 32.90065814391495,
+    "response_max_min": 33.608333333333334,
+    "on_time_share": 0.8333333333333334
+   },
+   "routine": {
+    "created": 92,
+    "delivered": 55,
+    "failed": 0,
+    "late": 0,
+    "response_mean_min": 30.41310933972377,
+    "response_p50_min": 30.67721093902158,
+    "response_p95_min": 55.423611413760014,
+    "response_max_min": 61.15485513729327,
+    "on_time_share": 0.5978260869565217
+   },
+   "all": {
+    "created": 118,
+    "delivered": 76,
+    "failed": 0,
+    "late": 0,
+    "response_mean_min": 27.807202569651317,
+    "response_p50_min": 24.161666666666648,
+    "response_p95_min": 54.63064531972216,
+    "response_max_min": 61.15485513729327,
+    "on_time_share": 0.6440677966101694
+   }
+  },
+  "orders_per_day": 269.7142857142857,
+  "coverage": 0.6440677966101694,
+  "unserved_share": 0.0,
+  "utilisation_mean": 0.2588929057979101,
+  "utilisation_by_aircraft": {
+   "h-carlos-andrade-marin-iess#1": 0.2691329248133103,
+   "h-san-bartolo#1": 0.25963792478026726,
+   "h-pablo-arturo-suarez#1": 0.2696202499571003,
+   "h-docente-calderon#1": 0.26335073226965444,
+   "h-carlos-andrade-marin-iess#2": 0.27260189479728336,
+   "h-san-bartolo#2": 0.278488232654661,
+   "h-carlos-andrade-marin-iess#3": 0.279029693287172,
+   "h-san-bartolo#3": 0.2741529631534298,
+   "h-san-bartolo#4": 0.269484901506503,
+   "h-san-bartolo#5": 0.2676099699059055,
+   "h-san-bartolo#6": 0.23104320399211598,
+   "h-san-bartolo#7": 0.2154115930475328,
+   "h-san-bartolo#8": 0.21604349120789487
+  },
+  "utilisation_by_base": {
+   "h-carlos-andrade-marin-iess": 0.27358817096592186,
+   "h-san-bartolo": 0.2514840350310388,
+   "h-pablo-arturo-suarez": 0.2696202499571003,
+   "h-docente-calderon": 0.26335073226965444
+  },
+  "queue_mean": 3.1260951483585497,
+  "queue_max": 34,
+  "energy_wh_per_day": 35309.64571428571,
+  "energy_wh_per_delivery": 203.2627631578947,
+  "battery_cycles_per_day": 38.910171428571424,
+  "flights": 206,
+  "cancelled": 0,
+  "t_end_s": 37800.0
+ },
+ "traffic": {
+  "requests": 216,
+  "conflicts_detected": 53,
+  "conflicting_reservations": 66,
+  "holds": 53,
+  "delay_s_total": 8480.20741232398,
+  "delay_s_max": 509.14391417627485,
+  "altitude_changes": 0,
+  "reroute_requests": 0,
+  "zone_holds": 0,
+  "background_reservations": 0,
+  "delay_s_mean_per_hold": 160.00391344007508,
+  "params": {
+   "strategy": "delay_first",
+   "horizontal_m": 100.0,
+   "vertical_m": 20.0,
+   "time_buffer_s": 60.0,
+   "max_delay_s": 600.0
+  },
+  "pad_queue_ground_s": 318.2,
+  "reserve_priority_landings": 0,
+  "landings_below_reserve": 0,
+  "min_landing_soc": 0.3764,
+  "pad_holding_air_s": 3143.1,
+  "holding_energy_wh": 2182.7,
+  "traffic_hold_events": 53,
+  "replans": 52,
+  "assignment_updates": 57
+ },
+ "latency_ms": {
+  "n": 2,
+  "p50": 28.591212001629174,
+  "p95": 53.88367261039093,
+  "p99": 56.131891331169754,
+  "max": 56.69394601136446
+ }
+}

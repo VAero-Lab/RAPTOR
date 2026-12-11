@@ -39,6 +39,9 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+# numpy >= 2.0 renamed trapz to trapezoid; support both.
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # PUBLISHED CELL CURVES
@@ -248,13 +251,13 @@ def mean_cell_voltage(chemistry: str = "li-ion",
     """
     soc, v = cell_ocv_curve(chemistry)
     if not above_cutoff:
-        return float(np.trapezoid(v, soc))
+        return float(_trapezoid(v, soc))
     cut = CELL_CHEMISTRY[chemistry]["v_cutoff"]
     s_cut = float(np.interp(cut, v, soc))
     keep = soc >= s_cut
     ss = np.concatenate([[s_cut], soc[keep]])
     vv = np.concatenate([[cut], v[keep]])
-    return float(np.trapezoid(vv, ss) / max(1.0 - s_cut, 1e-9))
+    return float(_trapezoid(vv, ss) / max(1.0 - s_cut, 1e-9))
 
 
 def reachable_fraction(chemistry: str = "li-ion") -> float:
@@ -382,12 +385,12 @@ class DischargeLog:
     @property
     def charge_delivered_ah(self) -> float:
         """Ampere-hours actually taken out of the pack."""
-        return float(np.trapezoid(self.current_a, self.time_s) / 3600.0)
+        return float(_trapezoid(self.current_a, self.time_s) / 3600.0)
 
     @property
     def energy_delivered_wh(self) -> float:
         """Watt-hours delivered to the load."""
-        return float(np.trapezoid(self.current_a * self.voltage_v,
+        return float(_trapezoid(self.current_a * self.voltage_v,
                                   self.time_s) / 3600.0)
 
     def soc(self, capacity_ah: float = None) -> np.ndarray:

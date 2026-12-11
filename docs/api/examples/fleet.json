@@ -1,0 +1,49 @@
+{
+ "schema_version": "1.0",
+ "t": 37800.0,
+ "aircraft": [
+  {
+   "id": "h-carlos-andrade-marin-iess#1",
+   "base_id": "h-carlos-andrade-marin-iess",
+   "state": "flying",
+   "lat": -0.2075876019501811,
+   "lon": -78.50505379847463,
+   "alt_amsl": 2876.67600154077,
+   "soc": 0.7757,
+   "payload_kg": 0.0,
+   "order_ids": [
+    "g00096"
+   ],
+   "leg_ref": "cs-chillogallo>h-carlos-andrade-marin-iess@va23/150",
+   "failed": false
+  },
+  {
+   "id": "h-carlos-andrade-marin-iess#2",
+   "base_id": "h-carlos-andrade-marin-iess",
+   "state": "swapping",
+   "lat": -0.2053,
+   "lon": -78.5047,
+   "alt_amsl": 2827.9,
+   "soc": 0.6617,
+   "payload_kg": 0.0,
+   "order_ids": [],
+   "leg_ref": null,
+   "failed": false
+  },
+  {
+   "id": "h-carlos-andrade-marin-iess#3",
+   "base_id": "h-carlos-andrade-marin-iess",
+   "state": "servicing",
+   "lat": -0.1053,
+   "lon": -78.4963,
+   "alt_amsl": 2732.3,
+   "soc": 0.9168,
+   "payload_kg": 0.0,
+   "order_ids": [
+    "g00105"
+   ],
+   "leg_ref": null,
+   "failed": false
+  }
+ ]
+}

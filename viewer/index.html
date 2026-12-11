@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAPTOR — Quito medical drone network</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="cesium"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Quito medical drone network</h1>
+    <p id="source" class="muted"></p>
+  </header>
+
+  <section>
+    <label for="scenario">Scenario</label>
+    <select id="scenario"></select>
+    <p id="question" class="question"></p>
+  </section>
+
+  <section>
+    <label>Network</label>
+    <div class="row">
+      <label class="inline"><input type="radio" name="net" value="sized" checked> sized design</label>
+      <label class="inline"><input type="radio" name="net" value="p"> p bases</label>
+    </div>
+    <div class="slider"><span>p</span><input id="p" type="range" min="0" max="0" step="1" disabled><output id="p-out"></output></div>
+    <div class="slider"><span>demand</span><input id="demand" type="range" min="0" max="0" step="1"><output id="demand-out"></output></div>
+    <div class="slider"><span>fleet</span><input id="fleet" type="range" min="0" max="0" step="1"><output id="fleet-out"></output></div>
+    <p id="netinfo" class="muted"></p>
+  </section>
+
+  <section>
+    <div class="slider"><span>realization</span><input id="real" type="range" min="-1" max="0" step="1" value="-1"><output id="real-out"></output></div>
+    <p class="muted">Rings: bases the MILP opens under that synthetic attribute draw.</p>
+    <label for="ceiling">AGL ceiling (leg table)</label>
+    <select id="ceiling"></select>
+    <p id="ceilinfo" class="muted"></p>
+  </section>
+
+  <section>
+    <div class="slider"><span>speed</span><input id="speed" type="range" min="0" max="100" value="55"><output id="speed-out"></output></div>
+    <div class="row toggles">
+      <label class="inline"><input type="checkbox" id="t-zones" checked> zones</label>
+      <label class="inline"><input type="checkbox" id="t-legs" checked> legs</label>
+      <label class="inline"><input type="checkbox" id="t-env"> 122 m envelope</label>
+      <label class="inline"><input type="checkbox" id="t-trails" checked> trails</label>
+      <label class="inline"><input type="checkbox" id="t-labels"> labels</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Live</h2>
+    <div id="live" class="live"></div>
+    <h2>KPIs <span class="muted">(replication mean)</span></h2>
+    <table id="kpis"></table>
+  </section>
+  <footer class="muted">Event-driven simulation replay. Demand, fleet and costs are placeholder assumptions; see docs/ROUND5.md.</footer>
+</aside>
+
+<div id="banner" hidden>GROUNDED — weather no-fly window</div>
+<div id="loading">Loading bundle…</div>
+<script src="app.js"></script>
+</body>
+</html>

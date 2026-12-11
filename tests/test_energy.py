@@ -99,7 +99,8 @@ def test_ascent_tends_to_hover_at_zero_rate(ac):
 def test_induced_velocity_matches_momentum_theory(ac):
     """Check the closed form directly, not just its monotonicity."""
     rho = isa_density(ALT)
-    T = ac.W
+    # Thrust carries the rotor-wake download on the wing (k_downwash).
+    T = ac.W / (1.0 - getattr(ac, "k_downwash", 0.0))
     A = ac.rotor_area_total          # derived from diameter, not the stale field
     v_h_sq = T / (2 * rho * A)
     P_o = rho * A * ac.V_tip ** 3 * (ac.sigma_rotor * ac.C_d_blade / 8)

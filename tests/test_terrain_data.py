@@ -239,6 +239,7 @@ def test_pixel_is_area_tiles_are_shifted_half_a_cell():
     The check: after the shift, every tile's cell centres must land on
     the same whole-arc-second lattice, whatever convention it declared.
     """
+    pytest.importorskip("tifffile")   # optional extra: raptor[terrain]
     from raptor.dem_build import read_geotiff_tile
 
     for path in (SRTM_TILE, NASADEM_TILE):
@@ -258,6 +259,7 @@ def test_nodata_is_read_from_the_tile_not_assumed():
     """SRTM v3 declares -32767, NASADEM -32768. One hard-coded value
     cannot serve both, and the wrong one leaves the sentinel in the
     grid as though it were terrain."""
+    pytest.importorskip("tifffile")   # optional extra: raptor[terrain]
     from raptor.dem_build import read_geotiff_tile
 
     expected = {SRTM_TILE: -32767.0, NASADEM_TILE: -32768.0}

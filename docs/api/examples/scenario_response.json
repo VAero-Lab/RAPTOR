@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "name": "nominal",
+ "seed": 0,
+ "realization": 0,
+ "n_generated_orders": 319,
+ "open_bases": [
+  "h-carlos-andrade-marin-iess",
+  "h-docente-calderon",
+  "h-pablo-arturo-suarez",
+  "h-san-bartolo"
+ ],
+ "fleet": {
+  "h-pablo-arturo-suarez": 1,
+  "h-docente-calderon": 1,
+  "h-carlos-andrade-marin-iess": 3,
+  "h-san-bartolo": 8
+ },
+ "synthetic_inputs": [
+  "separation.*"
+ ],
+ "background_flights": 0,
+ "temp_zones": 0,
+ "no_fly_windows": []
+}

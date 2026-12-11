@@ -7,6 +7,7 @@ Installation:
 """
 from setuptools import setup, find_packages
 import os
+import re
 
 here = os.path.abspath(os.path.dirname(__file__))
 long_description = ""
@@ -14,9 +15,13 @@ if os.path.exists(os.path.join(here, "README.md")):
     with open(os.path.join(here, "README.md"), "r", encoding="utf-8") as f:
         long_description = f.read()
 
+# One version string, kept in raptor/__init__.py and read from there.
+with open(os.path.join(here, "raptor", "__init__.py"), encoding="utf-8") as f:
+    VERSION = re.search(r'^__version__\s*=\s*"([^"]+)"', f.read(), re.M).group(1)
+
 setup(
     name="raptor",
-    version="0.0.1",
+    version=VERSION,
     author="Victor Alulema",
     author_email="victor.alulema@epn.edu.ec",
     description=(
@@ -25,7 +30,7 @@ setup(
     ),
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/LUAS-EPN/uav-path-planning",
+    url="https://github.com/VAero-Lab/RAPTOR",
     packages=find_packages(),
     package_data={"raptor": ["../data/*.npz", "../data/*.json"]},
     python_requires=">=3.9",
@@ -44,8 +49,12 @@ setup(
         # decoder that NASADEM tiles are compressed with; tifffile alone
         # reads the tags but not the raster.
         "terrain": ["tifffile>=2021.1", "imagecodecs>=2021.1"],
+        # The live operations service (Product 5): a separate package,
+        # raptor_service, that the core never imports.
+        "service": ["fastapi>=0.110", "uvicorn[standard]>=0.29",
+                    "pydantic>=2.6", "websockets>=12"],
         "all": ["aerosandbox>=4.0", "tifffile>=2021.1", "imagecodecs>=2021.1"],
-        "dev": ["pytest>=7.0", "black>=22.0", "flake8>=5.0"],
+        "dev": ["pytest>=7.0", "black>=22.0", "flake8>=5.0", "httpx2"],
     },
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -66,8 +75,9 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "uav-experiments=scripts.run_experiments:main",
-            "uav-scenarios=scripts.run_scenario_catalog:main",
+            "raptor-studies=scripts.run_studies:main",
+            "raptor-figures=scripts.make_figures:main",
+            "raptor-service=scripts.run_service:main",
         ],
     },
 )

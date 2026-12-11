@@ -223,6 +223,10 @@ class ComplianceAssessment:
     #: means compliant with the rules RAPTOR can see, and a reader is
     #: entitled to know which those are.
     unchecked_rules: List[str] = field(default_factory=list)
+    #: Whether the plan was made under the regulatory AGL ceiling or with
+    #: it relaxed (``MissionConstraints.enforce_agl_ceiling``). Recorded on
+    #: every result so a relaxed plan can never pass for an enforced one.
+    agl_enforced: bool = True
 
     @property
     def safe(self) -> bool:
@@ -427,8 +431,13 @@ def assess_compliance(
             f"keyword: assess_compliance(..., constraints=con)."
         )
 
-    limit = (constraints.max_agl if constraints is not None
+    # With the AGL ceiling relaxed the planner works to a higher ceiling,
+    # but compliance is still graded against the regulatory one, so the
+    # height waiver each route *would* need is never lost.
+    limit = (constraints.compliance_ceiling_m if constraints is not None
              else regulation.max_agl_m)
+    agl_enforced = (constraints.agl_enforced if constraints is not None
+                    else True)
     authorized = set(context.authorized_zone_ids) if context else set()
 
     waypoints = path.get_waypoints()
@@ -507,6 +516,7 @@ def assess_compliance(
                                 terrain_report.min_agl)),
         notes=notes,
         unchecked_rules=list(regulation.unenforceable_rules()),
+        agl_enforced=agl_enforced,
     )
 
 
@@ -556,4 +566,5 @@ def mission_compliance(assessments: List[ComplianceAssessment]
         notes=notes,
         unchecked_rules=(assessments[0].unchecked_rules
                          if assessments else []),
+        agl_enforced=all(a.agl_enforced for a in assessments),
     )

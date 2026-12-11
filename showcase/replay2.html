@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPTOR · Product 2 · Recorded live sessions in 3D</title>
+<meta name="claude:search" content="3D replay of a live drone medical-delivery service, recorded from five scripted sessions: a nominal day, a demand peak, shared airspace with helicopters and 4D reservation tubes, aircraft failures, and orders to unmapped points. Viewers pick a session, jump to key moments and watch aircraft fly over terrain while an operations log, order list and KPIs update. Looks like an operations-centre map with a side panel.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/replay.css">
+</head>
+<body class="replay">
+<div id="map">
+  <div id="cesium"></div>
+  <div id="hud"><span id="clock">–</span><span id="hud-sub"></span></div>
+  <div id="banner" hidden>Fleet grounded: weather no-fly window</div>
+  <div id="status">Loading the 3D view…</div>
+</div>
+<aside id="panel">
+  <div class="crumbs"><a href="index.html">RAPTOR showcase</a> · <a href="product2.html">Product 2</a> · 3D sessions</div>
+  <h1>The live service, recorded</h1>
+  <p class="muted small">Each session was recorded from the running service: its event stream, the routes it served,
+    its airspace reservations and its KPIs. The page replays them; nothing is re-simulated.</p>
+
+  <h2>Session</h2>
+  <div class="seg" id="sessions"></div>
+  <p id="story"></p>
+  <p id="sinfo" class="muted small"></p>
+
+  <h2>Jump to</h2>
+  <div class="chips" id="chapters"></div>
+  <h2>Speed <span class="muted">(emulated seconds per second)</span></h2>
+  <div class="seg" id="speed"></div>
+  <div id="callout" hidden></div>
+
+  <h2>Now</h2>
+  <div class="now" id="now"></div>
+  <h2>Operations log</h2>
+  <ol class="log" id="log"></ol>
+  <h2>Latest orders</h2>
+  <ul class="orders" id="orders"></ul>
+  <h2>KPIs so far</h2>
+  <table class="kv" id="kpis"></table>
+
+  <h2>Layers</h2>
+  <div class="toggles">
+    <label><input type="checkbox" id="t-tubes" checked> 4D reservations</label>
+    <label><input type="checkbox" id="t-zones" checked> airspace zones</label>
+    <label><input type="checkbox" id="t-trails" checked> trails</label>
+    <label><input type="checkbox" id="t-labels" checked> aircraft labels</label>
+    <label><input type="checkbox" id="t-places" checked> place names</label>
+  </div>
+  <h2>Legend</h2>
+  <ul class="legend" id="legend"></ul>
+  <h2>Selected</h2>
+  <div id="pick"><span class="muted">Click an aircraft or a facility. Double-click to follow it.</span></div>
+  <footer class="notes">
+    <p><button type="button" id="diag-open" class="linkish">3D diagnostics</button></p>
+    <p>Drag to pan, right-drag or pinch to zoom, Ctrl-drag (two fingers on touch) to tilt. Terrain heights ×1.5.</p>
+    <p>Demand, fleet, ground times, separation minima and background traffic are synthetic draws (seed 0);
+      the routes are the optimised Product 1 leg table at a 150 m AGL ceiling. Labels: base initials and aircraft number,
+      then battery charge.</p>
+  </footer>
+</aside>
+<script>window.CESIUM_BASE_URL = "replay/cesium/";  /* own folder: see assets/replay-scene.js */</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<script src="assets/replay-scene.js"></script>
+<script src="assets/replay2.js"></script>
+</body>
+</html>

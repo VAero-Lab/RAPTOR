@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPTOR · Product 1 · Operations network in 3D</title>
+<meta name="claude:search" content="3D replay of a simulated medical drone delivery network over mountainous terrain: drone bases, optimised flight legs and a day or more of deliveries for four medical scenarios. Viewers change the scenario, network size, demand and fleet and watch aircraft fly while delivery counts and KPIs update. Looks like an operations map with a control panel, similar to a logistics simulation viewer.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/replay.css">
+</head>
+<body class="replay">
+<div id="map">
+  <div id="cesium"></div>
+  <div id="hud"><span id="clock">–</span><span id="hud-sub"></span></div>
+  <div id="banner" hidden>Fleet grounded: weather no-fly window</div>
+  <div id="status">Loading the 3D view…</div>
+</div>
+<aside id="panel">
+  <div class="crumbs"><a href="index.html">RAPTOR showcase</a> · <a href="product1.html">Product 1</a> · 3D replay</div>
+  <h1>The operations network, replayed</h1>
+  <p class="muted small">Precomputed runs of the event-driven simulator: aircraft fly the optimised legs over the
+    terrain; deliveries flash at the facility in their urgency colour, with a black ring when late.</p>
+
+  <label class="blk" for="scenario">Scenario</label>
+  <select id="scenario"></select>
+  <p id="question" class="small"></p>
+
+  <h2>Jump to</h2>
+  <div class="chips" id="chapters"></div>
+  <h2>Speed <span class="muted">(simulated seconds per second)</span></h2>
+  <div class="seg" id="speed"></div>
+
+  <h2>Now</h2>
+  <div class="now" id="now"></div>
+
+  <h2>Network</h2>
+  <div class="toggles">
+    <label><input type="radio" name="net" value="sized" checked> sized design</label>
+    <label><input type="radio" name="net" value="p"> p bases</label>
+  </div>
+  <div class="slider"><span>p</span><input id="p" type="range" min="0" max="0" step="1" disabled aria-label="number of bases"><output id="p-out"></output></div>
+  <div class="slider"><span>demand</span><input id="demand" type="range" min="0" max="0" step="1" aria-label="demand multiplier"><output id="demand-out"></output></div>
+  <div class="slider"><span>fleet</span><input id="fleet" type="range" min="0" max="0" step="1" aria-label="fleet change per base"><output id="fleet-out"></output></div>
+  <p id="netinfo" class="muted small"></p>
+
+  <h2>KPIs <span class="muted">(mean of 3 replications)</span></h2>
+  <table class="kv" id="kpis"></table>
+
+  <h2>Robustness and ceilings</h2>
+  <div class="slider"><span>draw</span><input id="real" type="range" min="-1" max="0" step="1" value="-1" aria-label="synthetic attribute draw"><output id="real-out"></output></div>
+  <p class="muted small">Rings: the bases the location model opens under that draw of the unknown facility attributes.</p>
+  <label class="blk" for="ceiling">AGL ceiling (leg table)</label>
+  <select id="ceiling"></select>
+  <p id="ceilinfo" class="muted small"></p>
+
+  <h2>Layers</h2>
+  <div class="toggles">
+    <label><input type="checkbox" id="t-legs" checked> base → facility legs</label>
+    <label><input type="checkbox" id="t-zones" checked> airspace zones</label>
+    <label><input type="checkbox" id="t-env"> 122 m AGL wall</label>
+    <label><input type="checkbox" id="t-trails" checked> trails</label>
+    <label><input type="checkbox" id="t-labels"> facility names</label>
+    <label><input type="checkbox" id="t-places" checked> place names</label>
+  </div>
+  <h2>Legend</h2>
+  <ul class="legend">
+    <li><i class="sw dot" style="background:#1f77b4"></i>base and its aircraft and legs (one colour per base)</li>
+    <li><i class="sw dot" style="background:#C62828"></i>emergency · <i class="sw dot" style="background:#EF6C00"></i>urgent · <i class="sw dot" style="background:#1565C0"></i>routine delivery</li>
+    <li><i class="sw dot" style="background:#33691E"></i>health centre · <i class="sw dot" style="background:#1565C0"></i>hospital · <i class="sw dot" style="background:#6A1B9A"></i>specialty hospital</li>
+    <li><i class="sw" style="background:#43A047;opacity:.6"></i>122 m AGL wall: legs above it need a height waiver</li>
+    <li><i class="sw" style="background:#C62828;opacity:.5"></i>prohibited zone · <i class="sw" style="background:#EF6C00;opacity:.5"></i>permit needed</li>
+  </ul>
+  <h2>Selected</h2>
+  <div id="pick"><span class="muted">Click an aircraft, base, leg or facility. Double-click to follow it.</span></div>
+  <footer class="notes">
+    <p><button type="button" id="diag-open" class="linkish">3D diagnostics</button></p>
+    <p id="source"></p>
+    <p>Drag to pan, right-drag or pinch to zoom, Ctrl-drag (two fingers on touch) to tilt. Terrain heights ×1.5.
+      The replay shows replication 0; multi-day scenarios are cut to 3 days. Demand, fleet and costs are placeholder
+      assumptions.</p>
+  </footer>
+</aside>
+<script>window.CESIUM_BASE_URL = "replay/cesium/";  /* own folder: see assets/replay-scene.js */</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<script src="assets/replay-scene.js"></script>
+<script src="assets/replay1.js"></script>
+</body>
+</html>

@@ -40,6 +40,8 @@ import sys
 
 import numpy as np
 
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz   # numpy < 2.0
+
 #: The dataset's own files. Column meanings come from the ``demoVI.m``
 #: script shipped alongside them, not from guesswork.
 FILES = {
@@ -149,7 +151,7 @@ def extract(mat_path: str, verbose: bool = True):
         voltage_range_v=(float(voltage.min()), float(voltage.max())),
         duration_h=float(t_h[-1] - t_h[0]),
         hysteresis_v=hysteresis,
-        mean_ocv_v=float(np.trapezoid(ocv, SOC_GRID)),
+        mean_ocv_v=float(_trapezoid(ocv, SOC_GRID)),
         capacity_imbalance=float(imbalance),
         usable=bool(usable),
         branches=branches,
@@ -214,7 +216,7 @@ def main(argv=None) -> int:
         print(f"{len(curves)} usable cell(s); spread between them "
               f"{1000*spread.max():.1f} mV worst case, "
               f"{1000*spread.mean():.1f} mV mean")
-        means = [float(np.trapezoid(c, grid)) for _, c in curves]
+        means = [float(_trapezoid(c, grid)) for _, c in curves]
         print(f"mean OCV per cell: "
               + ", ".join(f"{m:.4f}" for m in means)
               + f"  (range {1000*(max(means)-min(means)):.1f} mV)")

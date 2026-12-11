@@ -1,0 +1,8 @@
+{
+ "t": 36000.0,
+ "running": false,
+ "mode": "afap",
+ "speed": 60.0,
+ "horizon_s": 129600.0,
+ "finished": false
+}

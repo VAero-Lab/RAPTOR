@@ -1,0 +1,6 @@
+{
+ "order_type": "emergency_kit",
+ "urgency": "emergency",
+ "destination_facility_id": "cs-nanegalito",
+ "payload_kg": 1.5
+}

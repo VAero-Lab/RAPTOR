@@ -1,0 +1,825 @@
+{
+ "schema_version": "1.0",
+ "order_id": "m00001",
+ "status": "queued",
+ "base_id": "h-pablo-arturo-suarez",
+ "aircraft_id": null,
+ "legs": [
+  {
+   "leg_ref": "h-pablo-arturo-suarez>cs-nanegalito@va23/150",
+   "from_id": "h-pablo-arturo-suarez",
+   "to_id": "cs-nanegalito",
+   "payload_kg": 1.5,
+   "waypoints": [
+    {
+     "lat": -0.12781,
+     "lon": -78.49734,
+     "alt_amsl": 2831.3,
+     "agl": -0.02,
+     "t_offset_s": 0.0,
+     "segment_type": "VTOL_ASCEND"
+    },
+    {
+     "lat": -0.12781,
+     "lon": -78.49734,
+     "alt_amsl": 2851.3,
+     "agl": 19.98,
+     "t_offset_s": 7.4,
+     "segment_type": "TRANSITION"
+    },
+    {
+     "lat": -0.1271169,
+     "lon": -78.4984973,
+     "alt_amsl": 2871.3,
+     "agl": 37.26,
+     "t_offset_s": 22.4,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.1268859,
+     "lon": -78.4988831,
+     "alt_amsl": 2871.3,
+     "agl": 35.2,
+     "t_offset_s": 24.14,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.1260017,
+     "lon": -78.5003594,
+     "alt_amsl": 2892.83,
+     "agl": 43.2,
+     "t_offset_s": 31.56,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.1249362,
+     "lon": -78.5021386,
+     "alt_amsl": 2934.07,
+     "agl": 66.82,
+     "t_offset_s": 40.59,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.1238497,
+     "lon": -78.5039529,
+     "alt_amsl": 2949.66,
+     "agl": 67.13,
+     "t_offset_s": 49.19,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.115929,
+     "lon": -78.5171787,
+     "alt_amsl": 3188.72,
+     "agl": 62.51,
+     "t_offset_s": 112.38,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.110149,
+     "lon": -78.52683,
+     "alt_amsl": 3331.63,
+     "agl": 63.27,
+     "t_offset_s": 158.34,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.1012649,
+     "lon": -78.5416644,
+     "alt_amsl": 3406.12,
+     "agl": 62.79,
+     "t_offset_s": 228.6,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0997664,
+     "lon": -78.5441665,
+     "alt_amsl": 3415.5,
+     "agl": 65.34,
+     "t_offset_s": 240.45,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0983749,
+     "lon": -78.54649,
+     "alt_amsl": 3390.03,
+     "agl": 63.25,
+     "t_offset_s": 250.93,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.092702,
+     "lon": -78.5559625,
+     "alt_amsl": 3263.34,
+     "agl": 67.09,
+     "t_offset_s": 293.74,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0866009,
+     "lon": -78.56615,
+     "alt_amsl": 3054.07,
+     "agl": 94.95,
+     "t_offset_s": 340.1,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0857446,
+     "lon": -78.5675798,
+     "alt_amsl": 3071.76,
+     "agl": 62.13,
+     "t_offset_s": 346.9,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0851024,
+     "lon": -78.5686521,
+     "alt_amsl": 3062.25,
+     "agl": 62.97,
+     "t_offset_s": 351.73,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0824265,
+     "lon": -78.5731203,
+     "alt_amsl": 2972.08,
+     "agl": 99.28,
+     "t_offset_s": 372.06,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0787872,
+     "lon": -78.579197,
+     "alt_amsl": 3085.07,
+     "agl": 63.7,
+     "t_offset_s": 401.11,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0754691,
+     "lon": -78.5847376,
+     "alt_amsl": 2979.56,
+     "agl": 123.87,
+     "t_offset_s": 426.28,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0742917,
+     "lon": -78.5867036,
+     "alt_amsl": 3005.96,
+     "agl": 74.54,
+     "t_offset_s": 435.64,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0701172,
+     "lon": -78.5936739,
+     "alt_amsl": 2866.65,
+     "agl": 180.81,
+     "t_offset_s": 467.34,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0677624,
+     "lon": -78.5976059,
+     "alt_amsl": 2937.67,
+     "agl": 64.33,
+     "t_offset_s": 486.13,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0547039,
+     "lon": -78.6194106,
+     "alt_amsl": 2498.48,
+     "agl": 68.38,
+     "t_offset_s": 585.32,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0511716,
+     "lon": -78.6253086,
+     "alt_amsl": 2546.65,
+     "agl": 65.19,
+     "t_offset_s": 613.29,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0458198,
+     "lon": -78.6342449,
+     "alt_amsl": 2366.31,
+     "agl": 184.19,
+     "t_offset_s": 653.95,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.034902,
+     "lon": -78.6524751,
+     "alt_amsl": 2696.73,
+     "agl": 78.96,
+     "t_offset_s": 741.05,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.023449,
+     "lon": -78.6715988,
+     "alt_amsl": 2314.12,
+     "agl": 90.2,
+     "t_offset_s": 828.04,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0223786,
+     "lon": -78.6733861,
+     "alt_amsl": 2341.49,
+     "agl": 70.83,
+     "t_offset_s": 836.55,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0203449,
+     "lon": -78.6767819,
+     "alt_amsl": 2269.65,
+     "agl": 152.66,
+     "t_offset_s": 852.02,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0171338,
+     "lon": -78.6821437,
+     "alt_amsl": 2368.35,
+     "agl": 63.83,
+     "t_offset_s": 877.65,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0151001,
+     "lon": -78.6855395,
+     "alt_amsl": 2399.44,
+     "agl": 67.04,
+     "t_offset_s": 893.76,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0103905,
+     "lon": -78.6934035,
+     "alt_amsl": 2242.28,
+     "agl": 65.47,
+     "t_offset_s": 929.52,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0087849,
+     "lon": -78.6960844,
+     "alt_amsl": 2289.76,
+     "agl": 65.64,
+     "t_offset_s": 942.33,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0056808,
+     "lon": -78.7012675,
+     "alt_amsl": 2302.27,
+     "agl": 69.49,
+     "t_offset_s": 966.86,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0003831,
+     "lon": -78.7113929,
+     "alt_amsl": 2095.41,
+     "agl": 127.1,
+     "t_offset_s": 1012.94,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0051158,
+     "lon": -78.7091293,
+     "alt_amsl": 2070.23,
+     "agl": 111.93,
+     "t_offset_s": 1031.45,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0100195,
+     "lon": -78.7067841,
+     "alt_amsl": 2107.67,
+     "agl": 68.65,
+     "t_offset_s": 1050.64,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0111173,
+     "lon": -78.706259,
+     "alt_amsl": 2101.15,
+     "agl": 66.83,
+     "t_offset_s": 1054.72,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0192899,
+     "lon": -78.7023502,
+     "alt_amsl": 1946.14,
+     "agl": 103.31,
+     "t_offset_s": 1085.4,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0218515,
+     "lon": -78.7011251,
+     "alt_amsl": 1990.07,
+     "agl": 68.54,
+     "t_offset_s": 1095.51,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0269746,
+     "lon": -78.6986748,
+     "alt_amsl": 2032.48,
+     "agl": 68.66,
+     "t_offset_s": 1115.56,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.036123,
+     "lon": -78.6942994,
+     "alt_amsl": 2002.05,
+     "agl": 69.73,
+     "t_offset_s": 1149.52,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0408802,
+     "lon": -78.6920241,
+     "alt_amsl": 1965.02,
+     "agl": 71.52,
+     "t_offset_s": 1167.21,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0457594,
+     "lon": -78.6896905,
+     "alt_amsl": 1867.34,
+     "agl": 158.03,
+     "t_offset_s": 1185.55,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0488089,
+     "lon": -78.688232,
+     "alt_amsl": 1921.45,
+     "agl": 68.42,
+     "t_offset_s": 1197.59,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0563605,
+     "lon": -78.6846203,
+     "alt_amsl": 1779.03,
+     "agl": 190.97,
+     "t_offset_s": 1225.94,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0653767,
+     "lon": -78.6803081,
+     "alt_amsl": 1664.19,
+     "agl": 114.82,
+     "t_offset_s": 1261.34,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": 0.064227,
+     "lon": -78.680858,
+     "alt_amsl": 1664.19,
+     "agl": 95.53,
+     "t_offset_s": 1265.61,
+     "segment_type": "TRANSITION"
+    },
+    {
+     "lat": 0.06301,
+     "lon": -78.68144,
+     "alt_amsl": 1644.19,
+     "agl": 57.77,
+     "t_offset_s": 1280.61,
+     "segment_type": "VTOL_DESCEND"
+    },
+    {
+     "lat": 0.06301,
+     "lon": -78.68144,
+     "alt_amsl": 1586.4,
+     "agl": -0.02,
+     "t_offset_s": 1324.1,
+     "segment_type": "END"
+    }
+   ],
+   "energy_wh": 246.94,
+   "time_s": 1324.1,
+   "source": "cache"
+  },
+  {
+   "leg_ref": "cs-nanegalito>h-pablo-arturo-suarez@va23/150",
+   "from_id": "cs-nanegalito",
+   "to_id": "h-pablo-arturo-suarez",
+   "payload_kg": 0.0,
+   "waypoints": [
+    {
+     "lat": 0.06301,
+     "lon": -78.68144,
+     "alt_amsl": 1586.4,
+     "agl": -0.02,
+     "t_offset_s": 0.0,
+     "segment_type": "VTOL_ASCEND"
+    },
+    {
+     "lat": 0.06301,
+     "lon": -78.68144,
+     "alt_amsl": 1611.1,
+     "agl": 24.68,
+     "t_offset_s": 14.9,
+     "segment_type": "TRANSITION"
+    },
+    {
+     "lat": 0.0636014,
+     "lon": -78.6802276,
+     "alt_amsl": 1631.1,
+     "agl": 61.63,
+     "t_offset_s": 29.9,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": 0.0637985,
+     "lon": -78.6798234,
+     "alt_amsl": 1631.1,
+     "agl": 64.02,
+     "t_offset_s": 31.58,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0651168,
+     "lon": -78.6771206,
+     "alt_amsl": 1668.72,
+     "agl": 142.49,
+     "t_offset_s": 44.2,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0664867,
+     "lon": -78.6743119,
+     "alt_amsl": 1608.45,
+     "agl": 134.02,
+     "t_offset_s": 56.72,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0678177,
+     "lon": -78.6715832,
+     "alt_amsl": 1585.38,
+     "agl": 86.79,
+     "t_offset_s": 68.13,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0698357,
+     "lon": -78.6674458,
+     "alt_amsl": 1506.21,
+     "agl": 112.95,
+     "t_offset_s": 85.6,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0788574,
+     "lon": -78.6489491,
+     "alt_amsl": 1831.44,
+     "agl": 84.97,
+     "t_offset_s": 167.67,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0824561,
+     "lon": -78.6415709,
+     "alt_amsl": 1848.68,
+     "agl": null,
+     "t_offset_s": 200.09,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0802913,
+     "lon": -78.6400859,
+     "alt_amsl": 1903.83,
+     "agl": null,
+     "t_offset_s": 212.55,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0529318,
+     "lon": -78.6213188,
+     "alt_amsl": 2426.78,
+     "agl": 64.85,
+     "t_offset_s": 360.59,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": 0.0524051,
+     "lon": -78.6209575,
+     "alt_amsl": 2426.78,
+     "agl": 89.94,
+     "t_offset_s": 363.27,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0506494,
+     "lon": -78.6197532,
+     "alt_amsl": 2393.72,
+     "agl": 128.59,
+     "t_offset_s": 372.29,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0436268,
+     "lon": -78.6149361,
+     "alt_amsl": 2526.83,
+     "agl": 95.41,
+     "t_offset_s": 410.28,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0362531,
+     "lon": -78.6098781,
+     "alt_amsl": 2375.29,
+     "agl": 100.03,
+     "t_offset_s": 448.25,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0343218,
+     "lon": -78.6085534,
+     "alt_amsl": 2405.31,
+     "agl": 98.41,
+     "t_offset_s": 458.66,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0281771,
+     "lon": -78.6043385,
+     "alt_amsl": 2274.21,
+     "agl": 159.43,
+     "t_offset_s": 490.33,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0251925,
+     "lon": -78.6022912,
+     "alt_amsl": 2332.65,
+     "agl": 83.73,
+     "t_offset_s": 506.49,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.02133,
+     "lon": -78.5996418,
+     "alt_amsl": 2374.22,
+     "agl": 80.55,
+     "t_offset_s": 527.24,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0141318,
+     "lon": -78.5947042,
+     "alt_amsl": 2224.06,
+     "agl": 76.7,
+     "t_offset_s": 564.32,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": 0.0125518,
+     "lon": -78.5936204,
+     "alt_amsl": 2254.09,
+     "agl": 93.98,
+     "t_offset_s": 572.87,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": 0.0118495,
+     "lon": -78.5931387,
+     "alt_amsl": 2245.82,
+     "agl": 65.16,
+     "t_offset_s": 576.45,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0034247,
+     "lon": -78.5826615,
+     "alt_amsl": 2534.54,
+     "agl": 81.21,
+     "t_offset_s": 659.09,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0043025,
+     "lon": -78.5820593,
+     "alt_amsl": 2522.3,
+     "agl": 132.04,
+     "t_offset_s": 663.58,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0078138,
+     "lon": -78.5796508,
+     "alt_amsl": 2585.75,
+     "agl": 60.49,
+     "t_offset_s": 682.56,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.0085161,
+     "lon": -78.579169,
+     "alt_amsl": 2585.75,
+     "agl": 117.93,
+     "t_offset_s": 686.13,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0127296,
+     "lon": -78.5762788,
+     "alt_amsl": 2496.71,
+     "agl": 140.19,
+     "t_offset_s": 707.84,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.023088,
+     "lon": -78.5691735,
+     "alt_amsl": 2693.33,
+     "agl": 92.44,
+     "t_offset_s": 763.87,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0253703,
+     "lon": -78.567608,
+     "alt_amsl": 2651.05,
+     "agl": 145.87,
+     "t_offset_s": 775.6,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0520563,
+     "lon": -78.5493029,
+     "alt_amsl": 3160.44,
+     "agl": 87.78,
+     "t_offset_s": 920.0,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.056621,
+     "lon": -78.5461718,
+     "alt_amsl": 3067.18,
+     "agl": 177.47,
+     "t_offset_s": 943.49,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0687349,
+     "lon": -78.5378623,
+     "alt_amsl": 3293.34,
+     "agl": 98.12,
+     "t_offset_s": 1009.02,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0806734,
+     "lon": -78.5296732,
+     "alt_amsl": 3159.58,
+     "agl": 50.57,
+     "t_offset_s": 1069.99,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.082429,
+     "lon": -78.5284689,
+     "alt_amsl": 3185.75,
+     "agl": 61.66,
+     "t_offset_s": 1079.45,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.083658,
+     "lon": -78.5276259,
+     "alt_amsl": 3185.75,
+     "agl": 68.83,
+     "t_offset_s": 1085.71,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0855892,
+     "lon": -78.5263012,
+     "alt_amsl": 3174.6,
+     "agl": 75.85,
+     "t_offset_s": 1095.54,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0913829,
+     "lon": -78.5223271,
+     "alt_amsl": 3089.95,
+     "agl": 56.67,
+     "t_offset_s": 1125.2,
+     "segment_type": "FW_CLIMB"
+    },
+    {
+     "lat": -0.0924362,
+     "lon": -78.5216045,
+     "alt_amsl": 3099.71,
+     "agl": 76.74,
+     "t_offset_s": 1130.86,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.0992833,
+     "lon": -78.5169078,
+     "alt_amsl": 3072.86,
+     "agl": 76.4,
+     "t_offset_s": 1165.73,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.114733,
+     "lon": -78.5063101,
+     "alt_amsl": 2941.58,
+     "agl": 66.06,
+     "t_offset_s": 1244.51,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.1229846,
+     "lon": -78.50065,
+     "alt_amsl": 2924.51,
+     "agl": 72.69,
+     "t_offset_s": 1286.51,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.1246539,
+     "lon": -78.4995049,
+     "alt_amsl": 2914.62,
+     "agl": 70.96,
+     "t_offset_s": 1295.01,
+     "segment_type": "FW_DESCEND"
+    },
+    {
+     "lat": -0.1274042,
+     "lon": -78.4976184,
+     "alt_amsl": 2876.3,
+     "agl": 48.19,
+     "t_offset_s": 1309.83,
+     "segment_type": "FW_CRUISE"
+    },
+    {
+     "lat": -0.127775,
+     "lon": -78.497364,
+     "alt_amsl": 2876.3,
+     "agl": 45.32,
+     "t_offset_s": 1311.71,
+     "segment_type": "TRANSITION"
+    },
+    {
+     "lat": -0.1288874,
+     "lon": -78.496601,
+     "alt_amsl": 2856.3,
+     "agl": 31.49,
+     "t_offset_s": 1326.71,
+     "segment_type": "VTOL_DESCEND"
+    },
+    {
+     "lat": -0.1288874,
+     "lon": -78.496601,
+     "alt_amsl": 2831.3,
+     "agl": 6.5,
+     "t_offset_s": 1345.1,
+     "segment_type": "END"
+    }
+   ],
+   "energy_wh": 269.78,
+   "time_s": 1345.1,
+   "source": "cache"
+  }
+ ],
+ "eta_departure": null,
+ "eta_delivery": null,
+ "deadline": 37800.0,
+ "flight_time_s": 2669.2,
+ "energy_wh": 516.72,
+ "soc_after": 0.4041,
+ "compliance": {
+  "level": "waiver_required",
+  "safe": true,
+  "blocked": false,
+  "waiver_m": 192.0,
+  "max_agl_m": 314.0
+ },
+ "agl_enforced": false,
+ "source": "cache",
+ "job_id": null,
+ "reason": "waiting for an aircraft",
+ "latency_ms": 0.488
+}

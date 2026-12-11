@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPTOR · Product 1 · Operations network</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/p1.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/product1.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="crumbs"><a href="index.html">RAPTOR showcase</a> · Product 1</div>
+  <h1>Operations network for medical drone delivery in Quito</h1>
+  <p class="lede">Where to put the bases, how many aircraft to buy, and how a day of medical
+    deliveries plays out. Every route is optimised once over real terrain and airspace; a
+    location model picks the bases; a discrete-event simulator runs four medical scenarios.</p>
+  <p class="cta-row"><a class="cta" href="replay1.html">Watch the network fly in 3D</a>
+    <span class="chart-note">Every scenario, over the district's terrain, in the browser.</span></p>
+  <p class="chart-note" id="built"></p>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>1 · The legs</h2>
+    <p class="lead">Every base→facility pair is flown once by the optimiser at 2.5 kg, then
+      re-evaluated for lighter payloads and three wind cases. The same pairs were rebuilt at four
+      AGL ceilings.</p>
+    <div class="grid2">
+      <div id="ceiling-shares"></div>
+      <div id="ceiling-energy"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Where to put the bases</h2>
+    <p class="lead">A MILP on scipy's HiGHS opens bases and assigns facilities. Fleet size is then
+      cut down by simulation until a service target would break.</p>
+    <div class="grid2">
+      <div id="p-sweep"></div>
+      <div id="robustness"></div>
+      <div id="pareto"></div>
+      <div id="sizing"></div>
+    </div>
+    <div class="card" id="design-table" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>3 · A day of operations</h2>
+    <p class="lead">Four medical scenarios on the sized network, each a question a health
+      authority would ask. Pick one; every chart and table below follows the selection.</p>
+    <div class="filters">
+      <label>Scenario <select id="f-scenario"></select></label>
+      <label>Dispatcher <select id="f-dispatcher"></select></label>
+      <label>Time axis <select id="f-range">
+        <option value="120">0–2 h</option><option value="240" selected>0–4 h</option>
+        <option value="720">0–12 h</option><option value="full">full range</option></select></label>
+    </div>
+    <div class="question" id="question"></div>
+    <div class="grid2">
+      <div id="ecdf"></div>
+      <div class="card" id="kpi-table"></div>
+    </div>
+    <div id="requesters" style="margin-top:16px"></div>
+  </section>
+
+  <section>
+    <h2>4 · Scenarios side by side</h2>
+    <div class="grid2">
+      <div id="cmp-ontime"></div>
+      <div id="cmp-energy"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5 · Sensitivity</h2>
+    <p class="lead">Which assumptions change the answer? Demand, fleet and the battery policy do; a
+      15 % error in leg times does not.</p>
+    <div class="grid2">
+      <div id="sens-ontime"></div>
+      <div id="sens-routine"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 · Interactive replay</h2>
+    <div class="launch">
+      <div class="card">
+        <h3>3D replay in the browser</h3>
+        <p>Aircraft fly the optimised legs over the terrain; deliveries flash in their urgency colour.
+          Switch scenario, network, demand, fleet and AGL ceiling; every position is a precomputed run.</p>
+        <p><a class="cta" href="replay1.html">Open the 3D replay</a></p>
+        <p class="chips-row">Start with:
+          <a href="replay1.html#a">A · routine day</a> · <a href="replay1.html#b">B · rural emergencies</a> ·
+          <a href="replay1.html#c">C · surge with storms</a> · <a href="replay1.html#d">D · mass casualty</a></p>
+      </div>
+      <div class="card">
+        <h3>Run the viewer locally (CesiumJS)</h3>
+        <p>Aircraft over the district DEM, zones as volumes, the 122 m envelope under each leg,
+          and sliders for scenario, network, demand, fleet, realization, ceiling and speed.</p>
+        <pre>python -m scripts.export_viewer_bundle
+python -m http.server 8000 -d viewer
+# http://localhost:8000</pre>
+        <p style="margin-top:8px"><a href="../viewer/index.html">viewer/index.html</a> (needs the local server above; browsers refuse to load its data from file://)</p>
+      </div>
+      <div class="card">
+        <h3>Data for post-processing</h3>
+        <p>Every number on this page, and the per-replication values behind it, as CSV.</p>
+        <pre>python -m scripts.export_results_data
+# out/network/data/*.csv, out/network/tables.md, out/DATA.md</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7 · Figures</h2>
+    <p class="lead">The enlarged, paper-style figures (click to enlarge; PDFs in <code>out/network/figures</code>).</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <p class="caveat">Facility attributes other than location, type and bed count are synthetic draws
+    (realization 0 shown; 20 realizations in the robustness study). Demand rates and costs are
+    placeholders, so fleet and cost results should be read as curves against those inputs, not as
+    forecasts. Wind energy is the calm route plus a time penalty, not a wind-aware optimisation.
+    Details: <code>docs/ROUND5.md</code>.</p>
+</main>
+</body>
+</html>

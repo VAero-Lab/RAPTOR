@@ -1,0 +1,12 @@
+{
+ "status": "ok",
+ "raptor_version": "0.8.0",
+ "schema_version": "1.0",
+ "event_schema_version": "1.1",
+ "leg_table_hash": "68e1e261faa9f3e6",
+ "leg_table": "/home/user/raptor/RAPTOR/out/network/leg_table_va23_150.json",
+ "n_legs": 23856,
+ "agl_enforced": false,
+ "ceiling_m": 150.0,
+ "scenario": "nominal"
+}
